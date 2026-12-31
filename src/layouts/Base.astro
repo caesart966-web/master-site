@@ -1,0 +1,88 @@
+---
+import company from '../data/company.json';
+import { url, phone } from '../lib.js';
+import '../styles/site.css';
+const { title, description, section = '', crumbs = [], image = 'img/foto-02-960.webp', index = true } = Astro.props;
+const nav = [['uslugi', 'Услуги'], ['obekty', 'Объекты'], ['o-kompanii', 'О компании'], ['kontakty', 'Контакты']];
+const here = (key) => (section !== key ? undefined : Astro.url.pathname === url(`${key}/`) ? 'page' : 'true');
+const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
+const hidden = !company.published || !index;
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  {hidden && <meta name="robots" content="noindex, nofollow" />}
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#1e130a" />
+  {Astro.site && index && <link rel="canonical" href={abs(Astro.url.pathname)} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ru_RU" />
+  <meta property="og:site_name" content={company.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={abs(Astro.url.pathname)} />
+  <meta property="og:image" content={abs(url(image))} />
+  <link rel="icon" href={url('img/icon-32.png')} sizes="32x32" />
+  <link rel="apple-touch-icon" href={url('img/icon-180.png')} />
+  <link rel="preload" href={url('fonts/manrope-400-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={url('fonts/manrope-700-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href={url('fonts/fonts.css')} />
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href={url()}>
+        <img src={url('img/mark.webp')} alt="" width="160" height="117" />
+        <span><b>МАСТЕР</b><small>строительная компания</small></span>
+      </a>
+      <nav class="nav" aria-label="Основное меню">{nav.map(([k, t]) => <a href={url(`${k}/`)} aria-current={here(k)}>{t}</a>)}</nav>
+      <a class="top-phone num" href={`tel:${phone.tel}`}>{phone.display}</a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    {crumbs.length > 0 && (
+      <nav class="wrap crumbs" aria-label="Хлебные крошки">
+        <ol>
+          <li><a href={url()}>Главная</a></li>
+          {crumbs.map(([t, h]) => <li>{h ? <a href={url(h)}>{t}</a> : <span aria-current="page">{t}</span>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <slot />
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-title">Позвоните</p>
+        {company.phones.map((p) => <a class="foot-phone num" href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a class="foot-mail" href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+      <div>
+        <nav aria-label="Разделы в подвале"><ul class="foot-nav">{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul></nav>
+        <p class="num">{company.name} · ИНН {company.inn} · ОГРН {company.ogrn}</p>
+      </div>
+    </div>
+  </footer>
+  <aside class="dock" aria-label="Меню и звонок">
+    <details>
+      <summary>Меню</summary>
+      <nav aria-label="Меню телефона">
+        <a href={url()} aria-current={section === '' && index ? 'page' : undefined}>Главная</a>
+        {nav.map(([k, t]) => <a href={url(`${k}/`)} aria-current={here(k)}>{t}</a>)}
+      </nav>
+    </details>
+    <a href={`tel:${phone.tel}`}>Позвонить</a>
+  </aside>
+  <script>
+    const menu = document.querySelector('.dock details');
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+    });
+    addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  </script>
+</body>
+</html>

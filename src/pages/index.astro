@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Register from '../components/Register.astro';
+import Workers from '../components/Workers.astro';
+import Machines from '../components/Machines.astro';
+import company from '../data/company.json';
+import services from '../data/services.json';
+import objects from '../data/objects.json';
+import res from '../data/resources.json';
+import { url, phone, unsigned, workersTotal } from '../lib.js';
+const lifts = res.machines.find(([t]) => t === 'Подъёмники')[2];
+const figures = [
+  [company.founded, 'год основания'],
+  company.show.headcount && [workersTotal, `рабочих, данные ${company.headcountYear} года`],
+  [lifts, 'подъёмников в собственности'],
+  [objects.length, 'строк в реестре объектов'],
+].filter(Boolean);
+---
+<Base title="ООО «МАСТЕР»: строительная компания, Ростов-на-Дону" description="Строительно-монтажные и отделочные работы, противопожарные системы, инженерные сети. Объекты, люди, техника и телефон ООО «МАСТЕР».">
+  <div class="home-hero">
+    <Photo n={2} eager />
+    <div class="text">
+      <h1>Строим и <span>реконструируем здания</span></h1>
+      <p>Жилые, коммерческие, культурные и оздоровительные объекты по всей России. {company.name}, {company.city}, член {company.sro.short}.</p>
+      <div class="actions">
+        <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
+        <a class="ghost" href={url('obekty/')}>Смотреть объекты</a>
+      </div>
+    </div>
+  </div>
+  <ul class="wrap figures num">
+    {figures.map(([n, t]) => <li><b>{n}</b>{t}</li>)}
+  </ul>
+
+  <section class="wrap sec">
+    <h2>Объекты</h2>
+    <div>
+      <div class="shelf objects">
+        <figure class="lead">
+          <a href={url('obekty/pgtu/')}><Photo n={4} sizes="(min-width:900px) 520px, 100vw" /></a>
+          <figcaption><a href={url('obekty/pgtu/')}>ПГТУ</a><span>Мариуполь</span></figcaption>
+        </figure>
+        {unsigned.map((n) => (
+          <figure>
+            <Photo n={n} sizes="(min-width:900px) 420px, 50vw" />
+            <figcaption>Подпись уточняется</figcaption>
+          </figure>
+        ))}
+      </div>
+      <Register items={objects} />
+      <a class="more" href={url('obekty/')}>Реестр с фильтром по типу</a>
+    </div>
+  </section>
+
+  <div class="dark">
+    <section class="wrap sec">
+      <h2>Что делаем</h2>
+      <ul class="cards">
+        {services.map((s) => (
+          <li>
+            <h3><a href={url(`uslugi/${s.slug}/`)}>{s.title}</a></h3>
+            <ul>{s.works.map((w) => <li>{w}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="wrap sec">
+    <h2>Люди и техника</h2>
+    <div>
+      <div class="two">
+        {company.show.headcount && <Workers />}
+        <Machines />
+      </div>
+      <a class="more" href={url('o-kompanii/')}>О компании</a>
+    </div>
+  </section>
+</Base>

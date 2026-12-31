@@ -1,0 +1,11 @@
+---
+import res from '../data/resources.json';
+const { only } = Astro.props;
+const rows = only ? res.workers.filter(([t]) => only.includes(t)) : res.workers;
+const total = rows.reduce((s, [, n]) => s + n, 0);
+---
+<table class="ledger num">
+  <thead><tr><th scope="col">Специальность</th><th scope="col">Человек</th></tr></thead>
+  <tbody>{rows.map(([t, n]) => <tr><td>{t}</td><td>{n}</td></tr>)}</tbody>
+  {!only && <tfoot><tr><td>Всего рабочих</td><td>{total}</td></tr></tfoot>}
+</table>

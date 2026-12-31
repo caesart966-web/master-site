@@ -1,0 +1,5 @@
+---
+import { photo, alt as altOf } from '../lib.js';
+const { n, alt = altOf(n), sizes = '100vw', eager = false, class: cls } = Astro.props;
+---
+<img class={cls} {...photo(n)} alt={alt} sizes={sizes} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />

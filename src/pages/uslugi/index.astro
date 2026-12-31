@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import services from '../../data/services.json';
+import { url, phone } from '../../lib.js';
+---
+<Base section="uslugi" crumbs={[['Услуги']]} title="Услуги — ООО «МАСТЕР»" description="Четыре направления работ: строительно-монтажные, противопожарные системы, отделочные, инженерные сети.">
+  <div class="wrap hero">
+    <div>
+      <h1>Услуги</h1>
+      <p class="lead-text">Четыре направления. Внутри каждого перечень работ, люди и техника.</p>
+      <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <ol class="rows">
+      {services.map((s) => (
+        <li>
+          <h2><a href={url(`uslugi/${s.slug}/`)}>{s.title}</a></h2>
+          <ul class="list">{s.works.map((w) => <li>{w}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib.js';
+---
+<Base index={false} title="Страницы нет — ООО «МАСТЕР»" description="Такой страницы на сайте нет.">
+  <div class="wrap hero">
+    <div>
+      <h1>Такой страницы нет</h1>
+      <p class="lead-text">Адрес набран с ошибкой или страницу убрали.</p>
+      <a class="call" href={url()}>На главную</a>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import Register from '../../components/Register.astro';
+import objects from '../../data/objects.json';
+const types = [...new Set(objects.map((o) => o.type))];
+const count = (t) => objects.filter((o) => o.type === t).length;
+// фильтр без скриптов: на каждый тип своё правило :has()
+const css = types.map((t, i) => `.register:has(#type-${i}:checked) tbody tr:not([data-type="${t}"]){display:none}`).join('');
+const years = objects.map((o) => o.year);
+---
+<Base section="obekty" crumbs={[['Объекты']]} title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
+  <div class="wrap hero">
+    <div>
+      <h1>Объекты</h1>
+      <p class="lead-text num">{Math.min(...years)}–{Math.max(...years)}. Строк в реестре: {objects.length}.</p>
+    </div>
+  </div>
+  <div class="wrap register">
+    <style set:html={css}></style>
+    <fieldset class="filter">
+      <legend>Тип объекта</legend>
+      <label><input type="radio" name="type" checked /><span>Все, {objects.length}</span></label>
+      {types.map((t, i) => <label><input type="radio" name="type" id={`type-${i}`} /><span>{t}, {count(t)}</span></label>)}
+    </fieldset>
+    <Register items={objects} />
+  </div>
+</Base>

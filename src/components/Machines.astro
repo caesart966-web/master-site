@@ -1,0 +1,9 @@
+---
+import res from '../data/resources.json';
+const { only } = Astro.props;
+const rows = only ? res.machines.filter(([t]) => only.includes(t)) : res.machines;
+---
+<table class="ledger num">
+  <thead><tr><th scope="col">Техника в собственности</th><th scope="col">Кол-во</th></tr></thead>
+  <tbody>{rows.map(([t, m, n]) => <tr><td>{t}{m && <small>{m}</small>}</td><td>{n}</td></tr>)}</tbody>
+</table>
