@@ -90,7 +90,7 @@ main:focus{outline:none}
   .entry,.rows .data{animation:fade .5s var(--ease) both}
   /* блоки ниже первого экрана проявляются по мере прокрутки */
   @supports (animation-timeline:view()){
-    .tile,.links a,.shots-grid>div,.facts>div,.detail .data,.about-text>div,.legal>div,.tail-top>div{
+    .tile,.links a,.shots-grid>div,.facts>div,.detail .data,.about-text>div,.legal>div,.tail-top>div,.card{
       animation-name:rise;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-delay:0s;
       animation-timeline:view();animation-range:entry 0% entry 42%}
   }
@@ -191,3 +191,55 @@ h1.bold .q{color:var(--sun-deep)}
 }
 @media(max-width:500px){.tail .bar>a:last-of-type{font-size:13px}}
 @media(max-width:340px){.tail .bar>a:last-of-type{font-size:12px}.tail .logo b{font-size:14px}}
+
+/* ── Единый стиль по макетам «О компании» и «Контакты» (02.01.2027, вечер): жирные заголовки,
+      белые и светлые полосы, скруглённые фото, карточки, фильтры пилюлями. ── */
+html{--paper:#fff}
+h1,h2,h3{font-weight:700;letter-spacing:-.045em}
+h1{font-size:clamp(52px,5.6vw,110px)}
+h1.page{font-size:clamp(40px,4.9vw,92px);margin:16px 0 3.2vw}
+.detail h1.page{font-size:clamp(34px,3.5vw,64px);margin:16px 0 22px}
+h2{font-size:clamp(32px,3.5vw,64px);line-height:1.18}
+.photo,.shots-grid>div{border-radius:14px}
+.tile h3,.tile h2{font-size:clamp(19px,1.5vw,28px);letter-spacing:-.03em;line-height:1.2}
+.links a{font-weight:700;font-size:clamp(20px,2vw,36px);letter-spacing:-.035em}
+.links a i{color:var(--sun-deep)}
+.detail p{color:var(--mute)}
+.detail .data{font-size:19px}
+.more.under{margin-top:30px}
+.data b{font-weight:700}
+#projects{background:var(--soft)}
+.tabs{gap:10px}
+.tabs button{border:1px solid #85919266;border-radius:999px;padding:10px 20px;font-weight:700;background:#fff}
+.tabs button:hover{color:var(--sun-deep);border-color:var(--sun-deep)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#list,.rows{background:#fff;border-radius:14px;box-shadow:0 10px 40px #11262d14;padding:8px 30px}
+#team .rows{box-shadow:0 10px 40px #11262d1a}
+#list .entry:not([hidden]):first-child,.rows .data:first-child{border-top:0}
+.entry{border-top-color:#85919240}
+.entry strong{font-weight:700;font-size:clamp(18px,1.45vw,26px)}
+.rows .data{padding:16px 0}
+.rows .data span{font-size:18px}
+.count{font-weight:400}
+.band{background:var(--soft);padding-block:5vw}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw}
+.card{display:flex;gap:24px;align-items:flex-start;background:#fff;border-radius:14px;padding:32px 34px;box-shadow:0 10px 40px #11262d12}
+.card .ico{color:var(--sun-deep);flex:none;margin-top:2px}
+.card h3{font-size:clamp(22px,1.8vw,30px);margin:0 0 14px;letter-spacing:-.03em}
+.card p{color:var(--mute);font-size:17px;line-height:1.6;margin-bottom:10px;max-width:none}
+.card .under{margin-top:12px}
+.about-text{background:#fff}
+@media(max-width:760px){
+  h1{font-size:9.2vw}
+  h1.page{font-size:8.6vw;margin-bottom:26px}
+  .detail h1.page{font-size:7.6vw}
+  h2{font-size:8vw}
+  .tile h3,.tile h2{font-size:22px}
+  .tabs button{padding:8px 16px}
+  #list,.rows{padding:4px 18px}
+  .rows .data span{font-size:16px}
+  .cards{grid-template-columns:1fr;gap:14px}
+  .card{padding:24px 22px;gap:16px}
+  .band{padding-block:44px}
+}
+@media(max-width:500px){.detail h1.page{font-size:7.6vw}}

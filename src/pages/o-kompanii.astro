@@ -7,6 +7,7 @@ import objects from '../data/objects.json';
 import res from '../data/resources.json';
 import pages from '../data/pages.json';
 import pics from '../data/pictures.json';
+import services from '../data/services.json';
 import { url, workersTotal } from '../lib.js';
 const a = pages.about;
 const fill = (t) => t.replace('{founded}', company.founded).replace('{sro}', company.sro.short);
@@ -16,6 +17,26 @@ const stats = [
   company.show.headcount && ['helmet', workersTotal, `рабочих в ${company.headcountYear} году`],
   ['lift', lifts, 'своих подъёмников'],
   ['building', objects.length, 'объектов в реестре'],
+].filter(Boolean);
+const count = (name) => res.machines.filter((m) => m.name === name).reduce((s, m) => s + m.count, 0);
+const years = objects.map((o) => o.year);
+const cities = [...new Set(objects.map((o) => o.city))];
+const trades = res.workers.map((w) => w.label.toLowerCase()).join(', ');
+const m = company.medal;
+// Текст блоков собирается из данных: цифры не расходятся с реестром и таблицами.
+const blocks = [
+  { icon: 'building', title: 'Что делаем', href: 'uslugi/', link: 'Все направления',
+    text: [`Работаем по четырём направлениям: ${services.map((s) => s.title.toLowerCase()).join(', ')}.`,
+      'Берёмся за работы на разных этапах стройки: от земляных и каменных работ до отделки и инженерных сетей.'] },
+  company.show.headcount && { icon: 'helmet', title: 'Люди и техника', href: 'resursy/', link: 'Состав по специальностям',
+    text: [`В ${company.headcountYear} году в компании работало ${workersTotal} рабочих: ${trades}.`,
+      `Техника собственная: ${lifts} подъёмников Haulotte, ${count('Аппарат красочный')} окрасочных аппаратов, ${count('Компрессор промышленный')} промышленных компрессора и леса-туры высотой 15 и 18 м.`] },
+  { icon: 'pin', title: 'Объекты', href: 'obekty/', link: 'Реестр объектов',
+    text: [`В ${Math.min(...years)}–${Math.max(...years)} годах работали на ${objects.length} объектах в городах ${cities.join(' и ')}.`,
+      'Среди них Приазовский государственный технический университет, детский сад № 140, школа и жилые дома.'] },
+  { icon: 'doc', title: 'СРО и награды', href: 'kontakty/', link: 'Реквизиты',
+    text: [`Состоим в саморегулируемой организации: ${company.sro.name}, номер в реестре ${company.sro.number}.`,
+      company.show.medal && `${m.title} — личная награда генерального директора (удостоверение № ${m.number}, 2019 год).`].filter(Boolean) },
 ].filter(Boolean);
 const photo = url(`img/pic-about-${pics.about.widths.at(-1)}.webp`);
 ---
@@ -38,6 +59,20 @@ const photo = url(`img/pic-about-${pics.about.widths.at(-1)}.webp`);
     <div>
       {a.text.map((t) => <p>{fill(t)}</p>)}
       <a class="under" href={url('resursy/')}>Люди и техника <i aria-hidden="true">↗</i></a>
+    </div>
+  </section>
+  <section class="band">
+    <div class="cards">
+      {blocks.map((b) => (
+        <article class="card">
+          <Ico name={b.icon} size={34} />
+          <div>
+            <h3>{b.title}</h3>
+            {b.text.map((x) => <p>{x}</p>)}
+            <a class="under" href={url(b.href)}>{b.link} <i aria-hidden="true">↗</i></a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 </Base>

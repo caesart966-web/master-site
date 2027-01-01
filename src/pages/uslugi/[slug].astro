@@ -15,11 +15,12 @@ const { s, n, next } = Astro.props;
     <div class="split">
       <div class="photo" style={`--pos:${s.photo}`} role="img" aria-label={s.photoAlt}></div>
       <div>
+        <div class="label">Направление {pad2(n)}</div>
         <h1 class="page">{s.title}</h1>
         <p>{s.lead}</p>
         {s.worksShort.map((w, i) => <div class="row data"><small>{pad2(i + 1)}</small>{w}</div>)}
         <Cta text="Обсудить работы" />
-        <a class="more" href={url(`uslugi/${next.slug}/`)}>{next.title} ↗</a>
+        <a class="under more" href={url(`uslugi/${next.slug}/`)}>{next.title} <i aria-hidden="true">↗</i></a>
       </div>
     </div>
   </section>

@@ -11,6 +11,7 @@ const years = objects.map((o) => o.year);
 <Base section="obekty" title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
   <section id="projects">
     <Crumb items={[['Объекты']]} />
+    <div class="label">Объекты</div>
     <h1 class="page">Наши объекты <sup class="count" id="count" aria-label={`всего ${objects.length}`}>{pad2(objects.length)}</sup></h1>
     <div class="tabs" id="filters" role="group" aria-label="Тип объекта">
       <button type="button" aria-pressed="true" data-group="">Все</button>
