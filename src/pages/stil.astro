@@ -7,10 +7,9 @@ import Machines from '../components/Machines.astro';
 import objects from '../data/objects.json';
 import { phone } from '../lib.js';
 const colors = [
-  ['--graphite', '#1e130a', 'тёмный фон, текст'], ['--dark2', '#2c2118', 'карточки на тёмном'],
-  ['--plaster', '#f4ecdf', 'фон'], ['--paper', '#fffdf8', 'карточки'], ['--gold', '#c9a05a', 'кнопки, линейки'],
-  ['--brick-soft', '#e3c07e', 'акцент на тёмном'], ['--brick', '#80591f', 'цифры, наведение'],
-  ['--stone', '#6b5d49', 'второй текст'], ['--line', '#d8cfba', 'разделители'],
+  ['--ink', '#111111', 'заголовки, плашка знака'], ['--text', '#2b2f36', 'текст'], ['--muted', '#5f646c', 'второй текст'],
+  ['--grey', '#5b6068', 'плитки, тёмные разделы'], ['--grey-dark', '#474b52', 'полоса связи'], ['--accent', '#c9480f', 'кнопки, черты, значки'],
+  ['--soft', '#f6f6f6', 'светлая подложка'], ['--line', '#e2e2e2', 'разделители'],
 ];
 ---
 <Base index={false} crumbs={[['Оформление']]} title="Оформление сайта — ООО «МАСТЕР»" description="Цвета, шрифт и компоненты сайта ООО «МАСТЕР» на одной странице.">
@@ -23,7 +22,7 @@ const colors = [
     </div>
     <table class="passport">
       <caption>Паспорт</caption>
-      <tbody><tr><th scope="row">Шрифт</th><td>Manrope 400 и 700</td></tr><tr><th scope="row">Скругление</th><td class="num">16 px, кнопки 10 px</td></tr></tbody>
+      <tbody><tr><th scope="row">Шрифт</th><td>Play 400 и 700</td></tr><tr><th scope="row">Скругление</th><td class="num">4 px</td></tr></tbody>
     </table>
   </div>
   <section class="wrap sec">
@@ -44,7 +43,7 @@ const colors = [
   <section class="wrap sec">
     <h2>Цифры и ведомости</h2>
     <div>
-      <ul class="figures num" style="margin:0 0 24px"><li><b>125</b>подпись к цифре</li><li><b>7</b>подпись к цифре</li></ul>
+      <ul class="figures num" style="margin:0 0 24px;max-width:420px;grid-template-columns:1fr 1fr"><li><b>125</b>подпись к цифре</li><li><b>7</b>подпись к цифре</li></ul>
       <Machines only={['Подъёмники', 'Леса-туры']} />
     </div>
   </section>
@@ -54,8 +53,9 @@ const colors = [
   </section>
   <div class="dark">
     <section class="wrap sec">
-      <h2>На тёмном</h2>
-      <ul class="cards"><li><h3><a href="#main">Карточка направления</a></h3><ul><li>Строка перечня</li><li>Строка перечня</li></ul></li><li><h3>Кнопки</h3><div class="actions"><a class="call" href="#main">Основная</a><a class="ghost" href="#main">Вторая</a></div></li></ul>
+      <h2>На сером</h2>
+      <div class="actions"><a class="call" href="#main">Основная</a><a class="btn" href="#main">Вторая</a></div>
+      <ul class="tiles"><li><a href="#main">Плитка вида работ</a></li></ul>
     </section>
   </div>
 </Base>

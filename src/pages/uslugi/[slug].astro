@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Photo from '../../components/Photo.astro';
 import Draft from '../../components/Draft.astro';
 import Workers from '../../components/Workers.astro';
 import Machines from '../../components/Machines.astro';
@@ -10,7 +9,7 @@ import { phone } from '../../lib.js';
 export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 const { s } = Astro.props;
 ---
-<Base section="uslugi" crumbs={[['Услуги', 'uslugi/'], [s.title]]} title={`${s.title} — ООО «МАСТЕР»`} description={`${s.title}: ${s.works.slice(0, 3).join(', ').toLowerCase()}. ООО «МАСТЕР», ${company.city}.`} image={s.photos.length ? `img/foto-${String(s.photos[0]).padStart(2, '0')}-960.webp` : undefined}>
+<Base section="uslugi" crumbs={[['Услуги', 'uslugi/'], [s.title]]} title={`${s.title} — ООО «МАСТЕР»`} description={`${s.title}: ${s.works.slice(0, 3).join(', ').toLowerCase()}. ООО «МАСТЕР», ${company.city}.`}-960.webp` : undefined}>
   <div class="wrap hero">
     <div>
       <h1>{s.title}</h1>
@@ -23,12 +22,6 @@ const { s } = Astro.props;
     <h2>Что входит</h2>
     <ul class="works">{s.works.map((w) => <li>{w}</li>)}</ul>
   </section>
-  {s.photos.length > 0 && (
-    <section class="wrap sec">
-      <h2>Фото с объектов</h2>
-      <div class="photos">{s.photos.map((n) => <Photo n={n} sizes="(min-width:900px) 440px, 100vw" />)}</div>
-    </section>
-  )}
   <section class="wrap sec">
     <div class="side"><h2>Люди и техника</h2><Draft /></div>
     <div class="two">

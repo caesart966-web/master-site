@@ -2,7 +2,7 @@
 import company from '../data/company.json';
 import { url, phone } from '../lib.js';
 import '../styles/site.css';
-const { title, description, section = '', crumbs = [], image = 'img/foto-02-960.webp', index = true } = Astro.props;
+const { title, description, section = '', crumbs = [], image = 'img/icon-180.png', index = true } = Astro.props;
 const nav = [['uslugi', 'Услуги'], ['obekty', 'Объекты'], ['o-kompanii', 'О компании'], ['kontakty', 'Контакты']];
 const here = (key) => (section !== key ? undefined : Astro.url.pathname === url(`${key}/`) ? 'page' : 'true');
 const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
@@ -16,7 +16,7 @@ const hidden = !company.published || !index;
   {hidden && <meta name="robots" content="noindex, nofollow" />}
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="theme-color" content="#1e130a" />
+  <meta name="theme-color" content="#ffffff" />
   {Astro.site && index && <link rel="canonical" href={abs(Astro.url.pathname)} />}
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ru_RU" />
@@ -27,8 +27,8 @@ const hidden = !company.published || !index;
   <meta property="og:image" content={abs(url(image))} />
   <link rel="icon" href={url('img/icon-32.png')} sizes="32x32" />
   <link rel="apple-touch-icon" href={url('img/icon-180.png')} />
-  <link rel="preload" href={url('fonts/manrope-400-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href={url('fonts/manrope-700-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={url('fonts/play-400-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={url('fonts/play-700-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href={url('fonts/fonts.css')} />
 </head>
 <body>
@@ -36,11 +36,14 @@ const hidden = !company.published || !index;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href={url()}>
-        <img src={url('img/mark.webp')} alt="" width="160" height="117" />
+        <span class="tile"><img src={url('img/mark.webp')} alt="" width="160" height="117" /></span>
         <span><b>МАСТЕР</b><small>строительная компания</small></span>
       </a>
       <nav class="nav" aria-label="Основное меню">{nav.map(([k, t]) => <a href={url(`${k}/`)} aria-current={here(k)}>{t}</a>)}</nav>
-      <a class="top-phone num" href={`tel:${phone.tel}`}>{phone.display}</a>
+      <div class="top-contacts">
+        <a class="num" href={`tel:${phone.tel}`}>{phone.display}</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -54,17 +57,28 @@ const hidden = !company.published || !index;
     )}
     <slot />
   </main>
+  <aside class="ask" aria-label="Связаться">
+    <div class="wrap ask-in">
+      <h2>Позвоните или напишите</h2>
+      <div>
+        {company.phones.map((p) => <a class="ask-phone num" href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a class="ask-mail" href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+    </div>
+  </aside>
   <footer class="foot">
     <div class="wrap foot-in">
-      <div>
-        <p class="foot-title">Позвоните</p>
-        {company.phones.map((p) => <a class="foot-phone num" href={`tel:${p.tel}`}>{p.display}</a>)}
-        <a class="foot-mail" href={`mailto:${company.email}`}>{company.email}</a>
+      <a class="brand" href={url()}>
+        <span class="tile"><img src={url('img/mark.webp')} alt="" width="160" height="117" loading="lazy" /></span>
+        <span><b>МАСТЕР</b><small>строительная компания</small></span>
+      </a>
+      <nav aria-label="Разделы в подвале"><ul class="foot-nav"><li><a href={url()}>Главная</a></li>{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul></nav>
+      <div class="foot-contacts">
+        {company.phones.map((p) => <a class="num" href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+        <p>{company.address}</p>
       </div>
-      <div>
-        <nav aria-label="Разделы в подвале"><ul class="foot-nav">{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul></nav>
-        <p class="num">{company.name} · ИНН {company.inn} · ОГРН {company.ogrn}</p>
-      </div>
+      <p class="legal num">{company.name} · ИНН {company.inn} · ОГРН {company.ogrn}</p>
     </div>
   </footer>
   <aside class="dock" aria-label="Меню и звонок">

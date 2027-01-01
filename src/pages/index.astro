@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Photo from '../components/Photo.astro';
+import DirIcon from '../components/DirIcon.astro';
 import Register from '../components/Register.astro';
 import Workers from '../components/Workers.astro';
 import Machines from '../components/Machines.astro';
@@ -8,73 +8,79 @@ import company from '../data/company.json';
 import services from '../data/services.json';
 import objects from '../data/objects.json';
 import res from '../data/resources.json';
-import { url, phone, unsigned, workersTotal } from '../lib.js';
+import { url, phone, workersTotal } from '../lib.js';
 const lifts = res.machines.find(([t]) => t === 'Подъёмники')[2];
 const figures = [
   [company.founded, 'год основания'],
   company.show.headcount && [workersTotal, `рабочих, данные ${company.headcountYear} года`],
   [lifts, 'подъёмников в собственности'],
-  [objects.length, 'строк в реестре объектов'],
+  [objects.length, 'объектов в реестре'],
 ].filter(Boolean);
+const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вида работ' : 'видов работ');
 ---
 <Base title="ООО «МАСТЕР»: строительная компания, Ростов-на-Дону" description="Строительно-монтажные и отделочные работы, противопожарные системы, инженерные сети. Объекты, люди, техника и телефон ООО «МАСТЕР».">
-  <div class="home-hero">
-    <Photo n={2} eager />
-    <div class="text">
-      <h1>Строим и <span>реконструируем здания</span></h1>
-      <p>Жилые, коммерческие, культурные и оздоровительные объекты по всей России. {company.name}, {company.city}, член {company.sro.short}.</p>
+  <div class="wrap home-hero">
+    <div>
+      <p class="eyebrow">Строительная компания</p>
+      <h1>Строим и реконструируем здания</h1>
+      <p class="lead">Жилые, коммерческие, культурные и оздоровительные объекты по всей России.</p>
       <div class="actions">
         <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
-        <a class="ghost" href={url('obekty/')}>Смотреть объекты</a>
+        <a class="ghost" href={url('obekty/')}>Объекты</a>
       </div>
+    </div>
+    <div class="collage" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="band">
+    <div class="wrap band-in">
+      <p>{company.name} работает с {company.founded} года, офис в Ростове-на-Дону. Компания состоит в {company.sro.short}. Техника собственная.</p>
+      <a class="btn" href={url('o-kompanii/')}>О компании</a>
     </div>
   </div>
-  <ul class="wrap figures num">
-    {figures.map(([n, t]) => <li><b>{n}</b>{t}</li>)}
-  </ul>
 
   <section class="wrap sec">
-    <h2>Объекты</h2>
-    <div>
-      <div class="shelf objects">
-        <figure class="lead">
-          <a href={url('obekty/pgtu/')}><Photo n={4} sizes="(min-width:900px) 520px, 100vw" /></a>
-          <figcaption><a href={url('obekty/pgtu/')}>ПГТУ</a><span>Мариуполь</span></figcaption>
-        </figure>
-        {unsigned.map((n) => (
-          <figure>
-            <Photo n={n} sizes="(min-width:900px) 420px, 50vw" />
-            <figcaption>Подпись уточняется</figcaption>
-          </figure>
-        ))}
-      </div>
-      <Register items={objects} />
-      <a class="more" href={url('obekty/')}>Реестр с фильтром по типу</a>
-    </div>
+    <h2>Направления работ</h2>
+    <ul class="dirs">
+      {services.map((s) => (
+        <li>
+          <DirIcon name={s.icon} />
+          <h3><a href={url(`uslugi/${s.slug}/`)}>{s.title}</a></h3>
+          <p class="num">{s.works.length} {plural(s.works.length)}</p>
+          <span class="go" aria-hidden="true">Подробнее</span>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <div class="dark">
+  <div class="soft">
     <section class="wrap sec">
       <h2>Что делаем</h2>
-      <ul class="cards">
-        {services.map((s) => (
-          <li>
-            <h3><a href={url(`uslugi/${s.slug}/`)}>{s.title}</a></h3>
-            <ul>{s.works.map((w) => <li>{w}</li>)}</ul>
-          </li>
-        ))}
+      <ul class="tiles">
+        {services.flatMap((s) => s.works.map((w) => <li><a href={url(`uslugi/${s.slug}/`)}>{w}</a></li>))}
       </ul>
     </section>
   </div>
 
   <section class="wrap sec">
-    <h2>Люди и техника</h2>
-    <div>
-      <div class="two">
-        {company.show.headcount && <Workers />}
-        <Machines />
+    <h2>Компания в цифрах</h2>
+    <ul class="figures num">{figures.map(([n, t]) => <li><b>{n}</b>{t}</li>)}</ul>
+  </section>
+
+  <div class="dark">
+    <section class="wrap sec">
+      <div class="head-row side">
+        <h2>Объекты</h2>
+        <a class="btn" href={url('obekty/')}>Реестр с фильтром</a>
       </div>
-      <a class="more" href={url('o-kompanii/')}>О компании</a>
+      <div class="card"><Register items={objects} /></div>
+    </section>
+  </div>
+
+  <section class="wrap sec">
+    <h2>Люди и техника</h2>
+    <div class="two">
+      {company.show.headcount && <Workers />}
+      <Machines />
     </div>
   </section>
 </Base>

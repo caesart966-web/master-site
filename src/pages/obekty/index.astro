@@ -22,6 +22,6 @@ const years = objects.map((o) => o.year);
       <label><input type="radio" name="type" checked /><span>Все, {objects.length}</span></label>
       {types.map((t, i) => <label><input type="radio" name="type" id={`type-${i}`} /><span>{t}, {count(t)}</span></label>)}
     </fieldset>
-    <Register items={objects} />
+    <div class="card"><Register items={objects} /></div>
   </div>
 </Base>
