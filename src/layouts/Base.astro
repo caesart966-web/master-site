@@ -4,9 +4,33 @@ import Bar from '../components/Bar.astro';
 import Logo from '../components/Logo.astro';
 import { url, phone } from '../lib.js';
 import '../styles/site.css';
-const { title, description, section = '', home = false, tailHome = false, image = 'img/og.jpg', index = true } = Astro.props;
+const { title, description, section = '', home = false, tailHome = false, image = 'img/og.jpg', index = true, crumbs = [], schema = [] } = Astro.props;
 const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
 const hidden = !company.published || !index;
+// Микроразметка schema.org: организация, сайт, страница, хлебные крошки. Только факты из company.json.
+const home_ = abs(url());
+const page = abs(Astro.url.pathname);
+const org = {
+  '@type': 'GeneralContractor', '@id': `${home_}#org`, name: company.name, url: home_,
+  description: company.about, foundingDate: String(company.founded),
+  logo: abs(url('img/icon-180.png')), image: abs(url('img/og.jpg')),
+  telephone: company.phones.map((p) => p.tel), email: company.email, taxID: company.inn,
+  address: { '@type': 'PostalAddress', postalCode: company.postal.postalCode, addressRegion: company.postal.region,
+    addressLocality: company.postal.locality, streetAddress: company.postal.street, addressCountry: 'RU' },
+  areaServed: { '@type': 'Country', name: 'Россия' },
+  memberOf: { '@type': 'Organization', name: company.sro.name },
+};
+const trail = [['Главная', ''], ...crumbs];
+const graph = [
+  org,
+  { '@type': 'WebSite', '@id': `${home_}#website`, url: home_, name: company.name, inLanguage: 'ru', publisher: { '@id': `${home_}#org` } },
+  { '@type': 'WebPage', '@id': `${page}#webpage`, url: page, name: title, description, inLanguage: 'ru',
+    isPartOf: { '@id': `${home_}#website` }, about: { '@id': `${home_}#org` } },
+  crumbs.length > 0 && { '@type': 'BreadcrumbList', itemListElement: trail.map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: path === undefined ? page : abs(url(path)) })) },
+  ...schema.map((s) => ({ ...s, provider: { '@id': `${home_}#org` } })),
+].filter(Boolean);
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 <!doctype html>
 <html lang="ru" style={`--hero:url(${url('img/hero.webp')});--work:url(${url('img/work.webp')})`}>
@@ -25,11 +49,18 @@ const hidden = !company.published || !index;
   <meta property="og:description" content={description} />
   <meta property="og:url" content={abs(Astro.url.pathname)} />
   <meta property="og:image" content={abs(url(image))} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  {company.seo.yandex && <meta name="yandex-verification" content={company.seo.yandex} />}
+  {company.seo.google && <meta name="google-site-verification" content={company.seo.google} />}
+  {index && <script type="application/ld+json" set:html={ld} />}
   <link rel="icon" href={url('img/icon-32.png')} sizes="32x32" />
   <link rel="apple-touch-icon" href={url('img/icon-180.png')} />
-  <link rel="preload" href={url('fonts/manrope-400.ttf')} as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href={url('fonts/manrope-700.ttf')} as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href={url('fonts/manrope-400.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={url('fonts/manrope-700.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={url('fonts/unbounded-brand.woff2')} as="font" type="font/woff2" crossorigin />
+  {home && <link rel="preload" href={url('img/hero.webp')} as="image" fetchpriority="high" />}
   <link rel="stylesheet" href={url('fonts/fonts.css')} />
 </head>
 <body>

@@ -12,7 +12,7 @@ const name = (n) => `obj-${pad2(n)}`;
 const featured = objects.filter((o) => o.photos.length);
 const g = pages.objects;
 ---
-<Base section="obekty" title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
+<Base section="obekty" crumbs={[['Объекты']]} title="Объекты: вуз, школа, детский сад, жилые дома — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
   <section id="projects">
     <Crumb items={[['Объекты']]} />
     <div class="label">Объекты</div>

@@ -9,7 +9,9 @@ export const getStaticPaths = () =>
   services.map((s, i) => ({ params: { slug: s.slug }, props: { s, n: i + 1, next: services[(i + 1) % services.length] } }));
 const { s, n, next } = Astro.props;
 ---
-<Base section="uslugi" title={`${s.title} — ООО «МАСТЕР»`} description={`${s.title}: ${s.works.slice(0, 3).join(', ').toLowerCase()}. ООО «МАСТЕР», ${company.city}.`}>
+<Base section="uslugi" crumbs={[['Услуги', 'uslugi/'], [s.title]]} title={`${s.title} — ООО «МАСТЕР», ${company.city}`} description={`${s.lead} ООО «МАСТЕР», ${company.city}.`}
+  schema={[{ '@type': 'Service', name: s.title, serviceType: s.title, description: s.lead, areaServed: { '@type': 'Country', name: 'Россия' },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: s.title, itemListElement: s.works.map((w) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: w } })) } }]}>
   <section class="detail">
     <Crumb items={[['Услуги', 'uslugi/'], [pad2(n)]]} />
     <div class="split">

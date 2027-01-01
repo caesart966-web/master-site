@@ -41,7 +41,7 @@ const blocks = [
 ].filter(Boolean);
 const photo = url(`img/pic-about-${pics.about.widths.at(-1)}.webp`);
 ---
-<Base section="o-kompanii" title="О компании — ООО «МАСТЕР»" description="ООО «МАСТЕР» основано в 2022 году. Рабочие по специальностям, собственная техника, членство в СРО.">
+<Base section="o-kompanii" crumbs={[['О компании']]} title="О компании — строительная компания ООО «МАСТЕР», Ростов-на-Дону" description={`ООО «МАСТЕР» строит и реконструирует здания с ${company.founded} года. Четыре направления работ, собственная техника, членство в СРО, ${objects.length} объектов в реестре.`}>
   <section class="about-hero" style={`--about:url(${photo})`}>
     <Crumb items={[['О компании']]} />
     <div class="label">{a.label}</div>

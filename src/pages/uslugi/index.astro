@@ -4,7 +4,7 @@ import Crumb from '../../components/Crumb.astro';
 import Catalog from '../../components/Catalog.astro';
 import Cta from '../../components/Cta.astro';
 ---
-<Base section="uslugi" title="Услуги — ООО «МАСТЕР»" description="Четыре направления работ: строительно-монтажные, противопожарные системы, отделочные, инженерные сети.">
+<Base section="uslugi" crumbs={[['Услуги']]} title="Услуги строительной компании — ООО «МАСТЕР», Ростов-на-Дону" description="Четыре направления работ: строительно-монтажные, противопожарные системы, отделочные, инженерные сети.">
   <section>
     <Crumb items={[['Услуги']]} />
     <div class="label">Услуги</div>

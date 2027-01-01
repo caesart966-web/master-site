@@ -59,6 +59,9 @@ for (const width of [320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1440, 1920])
       og: ['og:title', 'og:description', 'og:image'].every((p) => document.querySelector(`meta[property="${p}"]`)?.content),
       noindex: !!document.querySelector('meta[name=robots][content*=noindex]'),
       links: [...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href')),
+      ld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => { try { return JSON.parse(s.textContent); } catch { return null; } }),
+      tlen: document.title.length, dlen: document.querySelector('meta[name=description]')?.content.length,
+      canon: document.querySelector('link[rel=canonical]')?.href,
       ids: (() => { const s = [...document.querySelectorAll('[id]')].map((e) => e.id); return s.filter((x, i) => s.indexOf(x) !== i); })(),
     }));
     if (r.over > 0) bad(width, path, 'горизонтальная прокрутка', r.over);
@@ -72,6 +75,15 @@ for (const width of [320, 360, 375, 390, 414, 768, 820, 1024, 1280, 1440, 1920])
       if (r.h1 !== 1) bad(path, 'h1:', r.h1);
       if (!r.noindex) bad(path, 'нет noindex');
       if (!r.og) bad(path, 'нет Open Graph');
+      if (path !== '404.html') {
+        const g = r.ld[0]?.['@graph'] ?? [];
+        const org = g.find((x) => x['@type'] === 'GeneralContractor');
+        if (!org || org.taxID !== PDF.inn || String(org.telephone) !== String(PDF.phones) || org.email !== PDF.mail) bad(path, 'микроразметка организации');
+        if (path !== '' && !g.some((x) => x['@type'] === 'BreadcrumbList')) bad(path, 'нет разметки хлебных крошек');
+        if (JSON.stringify(g).includes('localhost') && !base.includes('localhost')) bad(path, 'в разметке локальный адрес');
+        if (r.tlen > 70) bad(path, 'title длиннее 70:', r.tlen);
+        if (r.dlen < 70 || r.dlen > 200) bad(path, 'description вне 70–200:', r.dlen);
+      }
       if (titles.has(r.title)) bad(path, 'повтор title', titles.get(r.title));
       if (descs.has(r.desc)) bad(path, 'повтор description', descs.get(r.desc));
       titles.set(r.title, path); descs.set(r.desc, path);

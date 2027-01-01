@@ -10,7 +10,7 @@ const c = pages.contacts;
 const map = `https://yandex.ru/maps/?text=${encodeURIComponent(company.addressLines.join(' '))}`;
 const req = [company.name, `ИНН ${company.inn}`, company.show.kpp && company.kpp && `КПП ${company.kpp}`, `ОГРН ${company.ogrn}`].filter(Boolean);
 ---
-<Base section="kontakty" tailHome title="Контакты и реквизиты — ООО «МАСТЕР»" description="Телефоны, почта, ИНН, ОГРН и юридический адрес ООО «МАСТЕР» в Ростове-на-Дону.">
+<Base section="kontakty" tailHome crumbs={[['Контакты']]} title="Контакты и реквизиты — ООО «МАСТЕР», Ростов-на-Дону" description="Телефоны, почта, ИНН, ОГРН и юридический адрес ООО «МАСТЕР» в Ростове-на-Дону.">
   <section id="contacts" class="contact">
     <div>
       <Crumb items={[['Контакты']]} />
