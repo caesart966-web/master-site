@@ -28,8 +28,8 @@ const g = pages.objects;
     </div>
     <Cta />
   </section>
-  {featured.map((o) => (
-    <section class="feature" id={`obekt-${o.n}`}>
+  {featured.map((o, i) => (
+    <section class:list={['feature', i % 2 === 1 && 'flip']} id={`obekt-${o.n}`}>
       <div class="feature-text">
         <div class="label">Объект {pad2(o.n)}</div>
         <h2>{o.name}</h2>
@@ -47,9 +47,14 @@ const g = pages.objects;
   <section class="band gallery">
     <div class="label">{g.galleryLabel}</div>
     <h2>{g.galleryTitle}</h2>
-    <div class="mosaic">
-      {g.series.flat().map((n) => <div><Pic name={name(n)} sizes="(min-width:761px) 30vw, 44vw" /></div>)}
-    </div>
+    {g.series.map((s) => (
+      <div class="series">
+        {s.title && <h3>{s.title}</h3>}
+        <div class="mosaic" data-n={s.photos.length}>
+          {s.photos.map((n) => <div><Pic name={name(n)} sizes="(min-width:761px) 30vw, 44vw" /></div>)}
+        </div>
+      </div>
+    ))}
   </section>
   <script>
     const buttons = [...document.querySelectorAll('#filters button')];

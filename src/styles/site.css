@@ -292,3 +292,12 @@ h2{font-size:clamp(32px,3.5vw,64px);line-height:1.18}
 @media(max-width:760px){.badge{left:12px;bottom:12px;padding:10px 14px 10px 12px}.badge img{width:40px}.badge b{font-size:15px}.badge small{font-size:10px}}
 .contact-photo .badge img{width:54px;height:auto}
 @media(max-width:760px){.contact-photo .badge img{width:40px}}
+/* несколько объектов с фото: чередуем сторону и фон; серии галереи с подзаголовком */
+.feature+.feature{padding-top:0}
+@media(min-width:761px){.feature.flip .feature-text{order:2}.feature.flip{grid-template-columns:1.7fr 1fr}}
+.series+.series{margin-top:3vw}
+.series h3{font-size:clamp(20px,1.6vw,28px);margin:0 0 16px;letter-spacing:-.03em}
+.mosaic[data-n="4"]{grid-template-columns:repeat(4,1fr)}
+.mosaic[data-n="4"] div:first-child{grid-column:auto;aspect-ratio:4/3}
+@media(max-width:760px){.mosaic[data-n="4"]{grid-template-columns:1fr 1fr}.series+.series{margin-top:28px}}
+.mosaic:not([data-n="4"]) div:first-child{aspect-ratio:auto;height:0;min-height:100%}
