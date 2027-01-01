@@ -243,3 +243,13 @@ h2{font-size:clamp(32px,3.5vw,64px);line-height:1.18}
   .band{padding-block:44px}
 }
 @media(max-width:500px){.detail h1.page{font-size:7.6vw}}
+/* фото награды в карточке «СРО и награды» */
+.card.wide{grid-column:1/-1}
+.card.wide>div:not(.awards){flex:1 1 0;min-width:0}
+.awards{display:flex;gap:14px;align-items:stretch;flex:none;height:250px}
+.awards img{display:block;height:100%;width:auto;border-radius:10px}
+@media(max-width:1000px){.card.wide{flex-wrap:wrap}.awards{margin-left:58px}}
+@media(max-width:760px){.awards{margin-left:0;width:100%;height:auto;gap:10px}.awards img{height:auto;min-width:0}.awards img:first-child{width:65.5%}.awards img:last-child{width:calc(34.5% - 10px)}}
+/* с широкой карточкой наград остальные три идут в один ряд, иначе остаётся пустая клетка */
+@media(min-width:1100px){.cards:has(.wide){grid-template-columns:repeat(3,1fr)}.cards:has(.wide) .card:not(.wide){padding:28px 26px;gap:18px}}
+@media(max-width:1099px){.cards:has(.wide){grid-template-columns:1fr}}

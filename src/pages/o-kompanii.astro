@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Crumb from '../components/Crumb.astro';
 import Ico from '../components/Ico.astro';
+import Pic from '../components/Pic.astro';
 import company from '../data/company.json';
 import objects from '../data/objects.json';
 import res from '../data/resources.json';
@@ -34,7 +35,7 @@ const blocks = [
   { icon: 'pin', title: 'Объекты', href: 'obekty/', link: 'Реестр объектов',
     text: [`В ${Math.min(...years)}–${Math.max(...years)} годах работали на ${objects.length} объектах в городах ${cities.join(' и ')}.`,
       'Среди них Приазовский государственный технический университет, детский сад № 140, школа и жилые дома.'] },
-  { icon: 'doc', title: 'СРО и награды', href: 'kontakty/', link: 'Реквизиты',
+  { icon: 'doc', title: 'СРО и награды', href: 'kontakty/', link: 'Реквизиты', pics: company.show.medal ? ['medal', 'udostoverenie'] : [],
     text: [`Состоим в саморегулируемой организации: ${company.sro.name}, номер в реестре ${company.sro.number}.`,
       company.show.medal && `${m.title} — личная награда генерального директора (удостоверение № ${m.number}, 2019 год).`].filter(Boolean) },
 ].filter(Boolean);
@@ -64,13 +65,14 @@ const photo = url(`img/pic-about-${pics.about.widths.at(-1)}.webp`);
   <section class="band">
     <div class="cards">
       {blocks.map((b) => (
-        <article class="card">
+        <article class:list={['card', b.pics?.length && 'wide']}>
           <Ico name={b.icon} size={34} />
           <div>
             <h3>{b.title}</h3>
             {b.text.map((x) => <p>{x}</p>)}
             <a class="under" href={url(b.href)}>{b.link} <i aria-hidden="true">↗</i></a>
           </div>
+          {b.pics?.length > 0 && <div class="awards">{b.pics.map((n) => <Pic name={n} sizes="(min-width:761px) 28vw, 80vw" />)}</div>}
         </article>
       ))}
     </div>
