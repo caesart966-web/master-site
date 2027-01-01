@@ -1,34 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
 import Crumb from '../components/Crumb.astro';
-import Cta from '../components/Cta.astro';
+import Ico from '../components/Ico.astro';
 import company from '../data/company.json';
 import objects from '../data/objects.json';
 import res from '../data/resources.json';
 import pages from '../data/pages.json';
-import services from '../data/services.json';
-import { workersTotal } from '../lib.js';
+import pics from '../data/pictures.json';
+import { url, workersTotal } from '../lib.js';
+const a = pages.about;
 const fill = (t) => t.replace('{founded}', company.founded).replace('{sro}', company.sro.short);
 const lifts = res.machines.find((m) => m.name === 'Подъёмники').count;
 const stats = [
-  [company.founded, 'год основания'],
-  company.show.headcount && [workersTotal, `рабочих в ${company.headcountYear} году`],
-  [lifts, 'своих подъёмников'],
-  [objects.length, 'объектов в реестре'],
+  ['crane', company.founded, 'год основания'],
+  company.show.headcount && ['helmet', workersTotal, `рабочих в ${company.headcountYear} году`],
+  ['lift', lifts, 'своих подъёмников'],
+  ['building', objects.length, 'объектов в реестре'],
 ].filter(Boolean);
-const photo = services.find((s) => s.slug === 'otdelochnye');
+const photo = url(`img/pic-about-${pics.about.widths.at(-1)}.webp`);
 ---
 <Base section="o-kompanii" title="О компании — ООО «МАСТЕР»" description="ООО «МАСТЕР» основано в 2022 году. Рабочие по специальностям, собственная техника, членство в СРО.">
-  <section id="about">
-    <div class="split">
-      <div>
-        <Crumb items={[['О компании']]} />
-        <h1 class="page">{pages.about.h1}</h1>
-        {pages.about.text.map((t) => <p>{fill(t)}</p>)}
-        <Cta href="resursy/" text="Люди и техника" />
-      </div>
-      <div class="photo" style={`--pos:${photo.photo}`} role="img" aria-label={photo.photoAlt}></div>
+  <section class="about-hero" style={`--about:url(${photo})`}>
+    <Crumb items={[['О компании']]} />
+    <div class="label">{a.label}</div>
+    <h1 class="big">{a.h1}<span class="dot">.</span></h1>
+    <p>{a.lead}</p>
+    <a class="cta" href={url('obekty/')}>Наши объекты <i aria-hidden="true">↗</i></a>
+  </section>
+  <div class="facts-wrap">
+    <div class="facts">{stats.map(([icon, n, t]) => <div><Ico name={icon} size={44} /><p><b>{n}</b>{t}</p></div>)}</div>
+  </div>
+  <section class="about-text">
+    <div>
+      <div class="label">{a.sectionLabel}</div>
+      <h2 class="bold">{a.h2.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</h2>
     </div>
-    <div class="stats">{stats.map(([n, t]) => <div><b>{n}</b>{t}</div>)}</div>
+    <div>
+      {a.text.map((t) => <p>{fill(t)}</p>)}
+      <a class="under" href={url('resursy/')}>Люди и техника <i aria-hidden="true">↗</i></a>
+    </div>
   </section>
 </Base>

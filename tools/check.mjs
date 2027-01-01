@@ -115,6 +115,9 @@ await d.goto(`${base}kontakty/`);
 const text = await d.textContent('main');
 for (const s of [PDF.inn, PDF.ogrn, PDF.mail]) if (!text.includes(s)) bad('нет в контактах', s);
 if ((await d.textContent('footer.tail .bar > a:last-of-type')).trim() !== 'На главную ↗') bad('подвал контактов');
+if (await d.$('footer.tail .tail-top')) bad('на контактах реквизиты повторены в подвале');
+await d.context().grantPermissions(['clipboard-read', 'clipboard-write']); await d.click('#copy');
+if (!(await d.evaluate(() => navigator.clipboard.readText())).includes(PDF.ogrn)) bad('реквизиты не копируются');
 await d.goto(`${base}uslugi/stroitelno-montazhnye/`);
 for (const next of ['protivopozharnye-sistemy', 'otdelochnye', 'inzhenernye-seti', 'stroitelno-montazhnye']) {
   await d.click('.more'); await d.waitForURL(new RegExp(next));
@@ -122,6 +125,7 @@ for (const next of ['protivopozharnye-sistemy', 'otdelochnye', 'inzhenernye-seti
 }
 if ((await d.evaluate(() => getComputedStyle(document.querySelector('.detail .photo')).position)) !== 'sticky') bad('фото направления не закреплено на компьютере');
 await d.goto(base);
+if (!(await d.textContent('footer.tail .tail-top')).includes(PDF.inn)) bad('в подвале нет реквизитов');
 await d.keyboard.press('Tab');
 if ((await d.evaluate(() => document.activeElement.textContent)) !== 'К содержимому') bad('первый Tab не ведёт к содержимому');
 // прокрутка не перехвачена

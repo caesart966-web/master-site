@@ -39,6 +39,25 @@ const hidden = !company.published || !index;
     : <header class="inner"><Bar section={section} /></header>}
   <main id="main" tabindex="-1"><slot /></main>
   <footer class="foot tail">
+    {!tailHome && (
+    <div class="tail-top">
+      <div>
+        <small>Реквизиты</small>
+        <p>{company.name}<br />ИНН {company.inn}<br />ОГРН {company.ogrn}</p>
+      </div>
+      <div>
+        <small>Адрес</small>
+        <p>{company.addressLines.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</p>
+      </div>
+      <div>
+        <small>Связь</small>
+        <p>
+          {company.phones.map((p) => <Fragment><a href={`tel:${p.tel}`}>{p.display}</a><br /></Fragment>)}
+          <a href={`mailto:${company.email}`}>{company.email}</a>
+        </p>
+      </div>
+    </div>
+    )}
     <div class="bar">
       <Logo lazy />
       <a class="phone" href={`tel:${phone.tel}`}>{phone.display}</a>

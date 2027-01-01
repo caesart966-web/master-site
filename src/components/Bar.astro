@@ -1,6 +1,7 @@
 ---
 // Строка шапки: знак, меню, телефон, кнопка мобильного меню.
 import Logo from './Logo.astro';
+import Ico from './Ico.astro';
 import { url, phone } from '../lib.js';
 const { section = '' } = Astro.props;
 export const NAV = [['uslugi', 'Услуги'], ['obekty', 'Объекты'], ['o-kompanii', 'О компании'], ['resursy', 'Ресурсы'], ['kontakty', 'Контакты']];
@@ -9,6 +10,6 @@ const current = (key) => (section !== key ? undefined : Astro.url.pathname === u
 <div class="bar">
   <Logo />
   <nav id="nav" aria-label="Основное меню">{NAV.map(([k, t]) => <a href={url(`${k}/`)} aria-current={current(k)}>{t}</a>)}</nav>
-  <a class="phone" href={`tel:${phone.tel}`}>{phone.display}</a>
+  <a class="phone" href={`tel:${phone.tel}`}><Ico name="phone" size={20} />{phone.display}</a>
   <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Меню ☰</button>
 </div>

@@ -1,28 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import Crumb from '../components/Crumb.astro';
+import Ico from '../components/Ico.astro';
+import Pic from '../components/Pic.astro';
 import company from '../data/company.json';
+import pages from '../data/pages.json';
+const c = pages.contacts;
+const map = `https://yandex.ru/maps/?text=${encodeURIComponent(company.addressLines.join(' '))}`;
+const req = [company.name, `ИНН ${company.inn}`, company.show.kpp && company.kpp && `КПП ${company.kpp}`, `ОГРН ${company.ogrn}`].filter(Boolean);
 ---
 <Base section="kontakty" tailHome title="Контакты и реквизиты — ООО «МАСТЕР»" description="Телефоны, почта, ИНН, ОГРН и юридический адрес ООО «МАСТЕР» в Ростове-на-Дону.">
-  <section id="contacts" class="foot">
-    <Crumb items={[['Контакты']]} />
-    <h1 class="page">Обсудим проект?</h1>
-    <div class="split">
-      <div>
-        {company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}
-        <a class="mail" href={`mailto:${company.email}`}>{company.email} ↗</a>
+  <section id="contacts" class="contact">
+    <div>
+      <Crumb items={[['Контакты']]} />
+      <div class="label">{c.label}</div>
+      <h1 class="bold">{c.h1}<span class="q">?</span></h1>
+      <p class="lead">{c.lead}</p>
+      <div class="way">
+        <span class="round"><Ico name="phone" /></span>
+        <div><small>Телефоны</small>{company.phones.map((p) => <a class="num" href={`tel:${p.tel}`}>{p.display}</a>)}</div>
       </div>
+      <div class="way">
+        <span class="round"><Ico name="mail" /></span>
+        <div><small>Электронная почта</small><a class="num" href={`mailto:${company.email}`}>{company.email}</a></div>
+      </div>
+      <a class="cta" href={`mailto:${company.email}`}>Написать нам <i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="contact-photo"><Pic name="kaska" sizes="(min-width:761px) 42vw, 88vw" eager /></div>
+  </section>
+  <section class="legal">
+    <div>
+      <Ico name="pin" size={34} />
       <div>
-        <small>Адрес компании</small>
+        <h2>Адрес компании</h2>
         <p>{company.addressLines.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</p>
-        <small>Реквизиты</small>
-        <p>
-          {company.name}<br />ИНН {company.inn}
-          {company.show.kpp && company.kpp && <Fragment><br />КПП {company.kpp}</Fragment>}
-          <br />ОГРН {company.ogrn}
-          {company.show.director && company.director && <Fragment><br />Генеральный директор: {company.director}</Fragment>}
-        </p>
+        <a class="under" href={map} target="_blank" rel="noopener">Открыть на карте <i aria-hidden="true">↗</i></a>
+      </div>
+    </div>
+    <div>
+      <Ico name="doc" size={34} />
+      <div>
+        <h2>Реквизиты</h2>
+        <p id="req">{req[0]}<br />{req.slice(1).map((r) => <span>{r}</span>)}</p>
+        <button class="under" type="button" id="copy" data-text={req.join('\n') + '\n' + company.address}><span>Скопировать реквизиты</span> <Ico name="copy" size={18} /></button>
       </div>
     </div>
   </section>
+  <script>
+    const b = document.getElementById('copy');
+    const label = b.querySelector('span');
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.text); label.textContent = 'Скопировано'; }
+      catch { label.textContent = 'Выделите и скопируйте текст выше'; }
+      setTimeout(() => { label.textContent = 'Скопировать реквизиты'; }, 2500);
+    });
+  </script>
 </Base>
