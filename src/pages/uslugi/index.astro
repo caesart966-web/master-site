@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Pic from '../../components/Pic.astro';
 import services from '../../data/services.json';
 import { url, phone } from '../../lib.js';
 ---
@@ -10,6 +11,7 @@ import { url, phone } from '../../lib.js';
       <p class="lead-text">Четыре направления. Внутри каждого перечень работ, люди и техника.</p>
       <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
     </div>
+    <figure class="shot"><Pic name="armatura" sizes="(min-width:900px) 440px, 100vw" eager /></figure>
   </div>
   <div class="wrap">
     <ol class="rows">

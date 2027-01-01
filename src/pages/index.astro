@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
 import DirIcon from '../components/DirIcon.astro';
 import Register from '../components/Register.astro';
 import Workers from '../components/Workers.astro';
@@ -29,7 +30,12 @@ const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n 
         <a class="ghost" href={url('obekty/')}>Объекты</a>
       </div>
     </div>
-    <div class="collage" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="collage">
+      <Pic name="kran" sizes="(min-width:900px) 420px, 66vw" eager pos="50% 35%" />
+      <Pic name="armatura" sizes="(min-width:900px) 320px, 50vw" eager pos="45% 60%" />
+      <Pic name="alpinist" sizes="(min-width:900px) 210px, 33vw" eager pos="52% 60%" />
+      <Pic name="fasad" sizes="(min-width:900px) 110px, 17vw" eager pos="48% 40%" />
+    </div>
   </div>
   <div class="band">
     <div class="wrap band-in">

@@ -22,8 +22,8 @@
    "Подъёмники",
    "Леса-туры"
   ],
-  "photos": [],
-  "icon": "build"
+  "icon": "build",
+  "picture": "kovsh"
  },
  {
   "slug": "protivopozharnye-sistemy",
@@ -43,8 +43,8 @@
    "Компрессор промышленный",
    "Подъёмники"
   ],
-  "photos": [],
-  "icon": "fire"
+  "icon": "fire",
+  "picture": "montazhniki"
  },
  {
   "slug": "otdelochnye",
@@ -67,8 +67,8 @@
    "Компрессор промышленный",
    "Леса-туры"
   ],
-  "photos": [],
-  "icon": "finish"
+  "icon": "finish",
+  "picture": "lesa"
  },
  {
   "slug": "inzhenernye-seti",
@@ -87,7 +87,7 @@
    "Подъёмники",
    "Леса-туры"
   ],
-  "photos": [],
-  "icon": "nets"
+  "icon": "nets",
+  "picture": "siluet"
  }
 ]

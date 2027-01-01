@@ -2,7 +2,7 @@
 import company from '../data/company.json';
 import { url, phone } from '../lib.js';
 import '../styles/site.css';
-const { title, description, section = '', crumbs = [], image = 'img/icon-180.png', index = true } = Astro.props;
+const { title, description, section = '', crumbs = [], image = 'img/pic-kran-1280.webp', index = true } = Astro.props;
 const nav = [['uslugi', 'Услуги'], ['obekty', 'Объекты'], ['o-kompanii', 'О компании'], ['kontakty', 'Контакты']];
 const here = (key) => (section !== key ? undefined : Astro.url.pathname === url(`${key}/`) ? 'page' : 'true');
 const abs = (p) => (Astro.site ? new URL(p, Astro.site).href : p);
@@ -57,7 +57,7 @@ const hidden = !company.published || !index;
     )}
     <slot />
   </main>
-  <aside class="ask" aria-label="Связаться">
+  <aside class="ask" aria-label="Связаться" style={`--ask-photo:url(${url('img/pic-kovsh-1034.webp')})`}>
     <div class="wrap ask-in">
       <h2>Позвоните или напишите</h2>
       <div>
