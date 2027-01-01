@@ -2,11 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import Crumb from '../../components/Crumb.astro';
 import Cta from '../../components/Cta.astro';
+import Pic from '../../components/Pic.astro';
 import objects from '../../data/objects.json';
 import pages from '../../data/pages.json';
 import { pad2 } from '../../lib.js';
 const groups = Object.entries(pages.objectGroups).filter(([g]) => objects.some((o) => o.group === g));
 const years = objects.map((o) => o.year);
+const name = (n) => `obj-${pad2(n)}`;
+const featured = objects.filter((o) => o.photos.length);
+const g = pages.objects;
 ---
 <Base section="obekty" title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
   <section id="projects">
@@ -19,10 +23,33 @@ const years = objects.map((o) => o.year);
     </div>
     <div id="list">
       {objects.map((o) => (
-        <div class="entry" data-group={o.group}><small>{pad2(o.n)}</small><strong>{o.name}</strong><span>{o.city}</span><b>{o.year}</b></div>
+        <div class="entry" data-group={o.group}><small>{pad2(o.n)}</small><strong>{o.photos.length ? <a href={`#obekt-${o.n}`}>{o.name}</a> : o.name}</strong><span>{o.city}</span><b>{o.year}</b></div>
       ))}
     </div>
     <Cta />
+  </section>
+  {featured.map((o) => (
+    <section class="feature" id={`obekt-${o.n}`}>
+      <div class="feature-text">
+        <div class="label">Объект {pad2(o.n)}</div>
+        <h2>{o.name}</h2>
+        <dl class="feature-facts">
+          <div><dt>Тип</dt><dd>{o.type}</dd></div>
+          <div><dt>Город</dt><dd>{o.city}</dd></div>
+          <div><dt>Год</dt><dd>{o.year}</dd></div>
+        </dl>
+      </div>
+      <div class="feature-photos">
+        {o.photos.map((n, i) => <div><Pic name={name(n)} sizes={i === 0 ? '(min-width:761px) 52vw, 88vw' : '(min-width:761px) 17vw, 29vw'} /></div>)}
+      </div>
+    </section>
+  ))}
+  <section class="band gallery">
+    <div class="label">{g.galleryLabel}</div>
+    <h2>{g.galleryTitle}</h2>
+    <div class="mosaic">
+      {g.series.flat().map((n) => <div><Pic name={name(n)} sizes="(min-width:761px) 30vw, 44vw" /></div>)}
+    </div>
   </section>
   <script>
     const buttons = [...document.querySelectorAll('#filters button')];
