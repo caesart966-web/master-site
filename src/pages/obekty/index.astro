@@ -39,11 +39,12 @@ const g = pages.objects;
           <div><dt>Год</dt><dd>{o.year}</dd></div>
         </dl>
       </div>
-      <div class="feature-photos">
+      <div class="feature-photos" data-many={o.photos.length > 4 ? "" : undefined}>
         {o.photos.map((n, i) => <div><Pic name={name(n)} sizes={i === 0 ? '(min-width:761px) 52vw, 88vw' : '(min-width:761px) 17vw, 29vw'} /></div>)}
       </div>
     </section>
   ))}
+  {g.series.length > 0 && (
   <section class="band gallery">
     <div class="label">{g.galleryLabel}</div>
     <h2>{g.galleryTitle}</h2>
@@ -56,6 +57,7 @@ const g = pages.objects;
       </div>
     ))}
   </section>
+  )}
   <script>
     const buttons = [...document.querySelectorAll('#filters button')];
     const rows = [...document.querySelectorAll('#list .entry')];

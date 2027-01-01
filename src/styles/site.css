@@ -301,3 +301,6 @@ h2{font-size:clamp(32px,3.5vw,64px);line-height:1.18}
 .mosaic[data-n="4"] div:first-child{grid-column:auto;aspect-ratio:4/3}
 @media(max-width:760px){.mosaic[data-n="4"]{grid-template-columns:1fr 1fr}.series+.series{margin-top:28px}}
 .mosaic:not([data-n="4"]) div:first-child{aspect-ratio:auto;height:0;min-height:100%}
+.feature-photos[data-many]{grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.feature-photos[data-many]{grid-template-columns:repeat(2,1fr)}}
+.feature:last-of-type{padding-bottom:7vw}
