@@ -1,44 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import Workers from '../components/Workers.astro';
-import Machines from '../components/Machines.astro';
+import Crumb from '../components/Crumb.astro';
+import Cta from '../components/Cta.astro';
 import company from '../data/company.json';
-import { phone } from '../lib.js';
-const m = company.medal;
+import objects from '../data/objects.json';
+import res from '../data/resources.json';
+import pages from '../data/pages.json';
+import services from '../data/services.json';
+import { workersTotal } from '../lib.js';
+const fill = (t) => t.replace('{founded}', company.founded).replace('{sro}', company.sro.short);
+const lifts = res.machines.find((m) => m.name === 'Подъёмники').count;
+const stats = [
+  [company.founded, 'год основания'],
+  company.show.headcount && [workersTotal, `рабочих в ${company.headcountYear} году`],
+  [lifts, 'своих подъёмников'],
+  [objects.length, 'объектов в реестре'],
+].filter(Boolean);
+const photo = services.find((s) => s.slug === 'otdelochnye');
 ---
-<Base section="o-kompanii" crumbs={[['О компании']]} title="О компании — ООО «МАСТЕР»" description="ООО «МАСТЕР» основано в 2022 году. Рабочие по специальностям, собственная техника, членство в СРО.">
-  <div class="wrap hero">
-    <div>
-      <h1>О компании</h1>
-      <p class="lead-text">{company.name} основано в {company.founded} году. {company.about} В компании работают люди с опытом в строительстве.</p>
-      <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
-    </div>
-    <table class="passport">
-      <caption>Членство в СРО</caption>
-      <tbody>
-        <tr><th scope="row">СРО</th><td>{company.sro.name}</td></tr>
-        <tr><th scope="row">Номер в реестре</th><td class="num">{company.sro.number}</td></tr>
-      </tbody>
-    </table>
-  </div>
-  {company.show.headcount && (
-    <section class="wrap sec">
-      <h2>Люди</h2>
-      <div class="card"><Workers /><p class="note">Численность по данным {company.headcountYear} года.</p></div>
-    </section>
-  )}
-  <section class="wrap sec">
-    <h2>Техника</h2>
-    <div class="card"><Machines /></div>
-  </section>
-  {company.show.medal && (
-    <section class="wrap sec">
-      <h2>Награда</h2>
-      <div class="card pad">
-        <h3>{m.title}</h3>
-        <p class="num">Удостоверение № {m.number}, {m.decision}.</p>
-        <p>{m.note}{company.show.director && company.director && ` Генеральный директор: ${company.director}.`}</p>
+<Base section="o-kompanii" title="О компании — ООО «МАСТЕР»" description="ООО «МАСТЕР» основано в 2022 году. Рабочие по специальностям, собственная техника, членство в СРО.">
+  <section id="about">
+    <div class="split">
+      <div>
+        <Crumb items={[['О компании']]} />
+        <h1 class="page">{pages.about.h1}</h1>
+        {pages.about.text.map((t) => <p>{fill(t)}</p>)}
+        <Cta href="resursy/" text="Люди и техника" />
       </div>
-    </section>
-  )}
+      <div class="photo" style={`--pos:${photo.photo}`} role="img" aria-label={photo.photoAlt}></div>
+    </div>
+    <div class="stats">{stats.map(([n, t]) => <div><b>{n}</b>{t}</div>)}</div>
+  </section>
 </Base>

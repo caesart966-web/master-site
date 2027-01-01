@@ -1,0 +1,5 @@
+---
+import { url } from '../lib.js';
+const { lazy = false } = Astro.props;
+---
+<a class="logo" href={url()}><img src={url('img/mark.webp')} alt="" width="160" height="117" loading={lazy ? 'lazy' : undefined} /><span><b>МАСТЕР</b><small>строительная компания</small></span></a>

@@ -1,37 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Pic from '../../components/Pic.astro';
-import Draft from '../../components/Draft.astro';
-import Workers from '../../components/Workers.astro';
-import Machines from '../../components/Machines.astro';
+import Crumb from '../../components/Crumb.astro';
+import Cta from '../../components/Cta.astro';
 import company from '../../data/company.json';
-import pics from '../../data/pictures.json';
 import services from '../../data/services.json';
-import { phone } from '../../lib.js';
-export const getStaticPaths = () => services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
-const { s } = Astro.props;
+import { url, pad2 } from '../../lib.js';
+export const getStaticPaths = () =>
+  services.map((s, i) => ({ params: { slug: s.slug }, props: { s, n: i + 1, next: services[(i + 1) % services.length] } }));
+const { s, n, next } = Astro.props;
 ---
-<Base section="uslugi" crumbs={[['Услуги', 'uslugi/'], [s.title]]} image={`img/pic-${s.picture}-1280.webp`.replace('1280', String(pics[s.picture].widths.at(-1)))} title={`${s.title} — ООО «МАСТЕР»`} description={`${s.title}: ${s.works.slice(0, 3).join(', ').toLowerCase()}. ООО «МАСТЕР», ${company.city}.`}-960.webp` : undefined}>
-  <div class="wrap hero">
-    <div>
-      <h1>{s.title}</h1>
-      <p class="lead-text">{s.intro}</p>
-      <Draft />
-      <div><a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a></div>
-    </div>
-    <figure class="shot"><Pic name={s.picture} sizes="(min-width:900px) 440px, 100vw" eager /></figure>
-  </div>
-  <section class="wrap sec">
-    <h2>Что входит</h2>
-    <div class="card"><ul class="works">{s.works.map((w) => <li>{w}</li>)}</ul></div>
-  </section>
-  <div class="soft">
-  <section class="wrap sec">
-    <div class="side"><h2>Люди и техника</h2><Draft /></div>
-    <div class="two">
-      {company.show.headcount && <div class="card"><Workers only={s.workers} /><p class="note">Численность по данным {company.headcountYear} года. Одни и те же люди и техника работают на разных направлениях.</p></div>}
-      <div class="card"><Machines only={s.machines} /></div>
+<Base section="uslugi" title={`${s.title} — ООО «МАСТЕР»`} description={`${s.title}: ${s.works.slice(0, 3).join(', ').toLowerCase()}. ООО «МАСТЕР», ${company.city}.`}>
+  <section class="detail">
+    <Crumb items={[['Услуги', 'uslugi/'], [pad2(n)]]} />
+    <div class="split">
+      <div class="photo" style={`--pos:${s.photo}`} role="img" aria-label={s.photoAlt}></div>
+      <div>
+        <h1 class="page">{s.title}</h1>
+        <p>{s.lead}</p>
+        {s.worksShort.map((w, i) => <div class="row data"><small>{pad2(i + 1)}</small>{w}</div>)}
+        <Cta text="Обсудить работы" />
+        <a class="more" href={url(`uslugi/${next.slug}/`)}>{next.title} ↗</a>
+      </div>
     </div>
   </section>
-  </div>
 </Base>

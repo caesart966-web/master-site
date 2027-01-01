@@ -1,29 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
+import Crumb from '../components/Crumb.astro';
 import company from '../data/company.json';
 ---
-<Base section="kontakty" crumbs={[['Контакты']]} title="Контакты и реквизиты — ООО «МАСТЕР»" description="Телефоны, почта, ИНН, ОГРН и юридический адрес ООО «МАСТЕР» в Ростове-на-Дону.">
-  <div class="wrap hero">
-    <div>
-      <h1>Контакты</h1>
-      <div class="lead-text">
-        {company.phones.map((p) => <a class="big-contact num" href={`tel:${p.tel}`}>{p.display}</a>)}
-        <a class="big-contact mail-big" href={`mailto:${company.email}`}>{company.email}</a>
+<Base section="kontakty" tailHome title="Контакты и реквизиты — ООО «МАСТЕР»" description="Телефоны, почта, ИНН, ОГРН и юридический адрес ООО «МАСТЕР» в Ростове-на-Дону.">
+  <section id="contacts" class="foot">
+    <Crumb items={[['Контакты']]} />
+    <h1 class="page">Обсудим проект?</h1>
+    <div class="split">
+      <div>
+        {company.phones.map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}
+        <a class="mail" href={`mailto:${company.email}`}>{company.email} ↗</a>
+      </div>
+      <div>
+        <small>Адрес компании</small>
+        <p>{company.addressLines.map((l, i) => <Fragment>{i > 0 && <br />}{l}</Fragment>)}</p>
+        <small>Реквизиты</small>
+        <p>
+          {company.name}<br />ИНН {company.inn}
+          {company.show.kpp && company.kpp && <Fragment><br />КПП {company.kpp}</Fragment>}
+          <br />ОГРН {company.ogrn}
+          {company.show.director && company.director && <Fragment><br />Генеральный директор: {company.director}</Fragment>}
+        </p>
       </div>
     </div>
-  </div>
-  <section class="wrap sec">
-    <h2>Реквизиты</h2>
-    <table class="passport">
-      <tbody class="num">
-        <tr><th scope="row">Организация</th><td>{company.name}</td></tr>
-        <tr><th scope="row">ИНН</th><td>{company.inn}</td></tr>
-        {company.show.kpp && company.kpp && <tr><th scope="row">КПП</th><td>{company.kpp}</td></tr>}
-        <tr><th scope="row">ОГРН</th><td>{company.ogrn}</td></tr>
-        <tr><th scope="row">Юридический адрес</th><td>{company.address}</td></tr>
-        {company.show.director && company.director && <tr><th scope="row">Генеральный директор</th><td>{company.director}</td></tr>}
-        <tr><th scope="row">СРО</th><td>{company.sro.name}, {company.sro.number}</td></tr>
-      </tbody>
-    </table>
   </section>
 </Base>

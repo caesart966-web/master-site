@@ -1,39 +1,25 @@
 # Сайт ООО «МАСТЕР»
 
-Astro, статика: обычные HTML-страницы, скрипт только закрывает меню телефона.
+Astro, статика. Вид страниц — по макетам заказчика (см. `DESIGN.md`).
 
 ```
 npm ci
-npm run build && npm run preview
-npm run check        # при запущенном preview; нужен Playwright. OUT=shots — со снимками
+npm run build && npm run preview      # под адресом GitHub Pages: BASE_PATH=/master-site/ у обеих команд
+npm run check                         # при запущенном preview; SITE=адрес с базовым путём
 ```
 
 ## Как менять
 
 | Что | Где |
 |---|---|
-| Телефоны, реквизиты, СРО, медаль | `src/data/company.json` |
-| Направления и работы | `src/data/services.json` |
-| Объекты | `src/data/objects.json` |
+| Телефоны, реквизиты, адрес, СРО | `src/data/company.json` |
+| Направления: работы, короткие подписи, текст, кадр | `src/data/services.json` |
+| Объекты и их группа для фильтра | `src/data/objects.json` (`group`: `housing` или `edu`) |
 | Люди и техника | `src/data/resources.json` |
-| Знак и значки вкладки | `python3 tools/photos.py презентация.pdf` |
+| Тексты главной и «О компании», блок фото на главной | `src/data/pages.json` |
+| Фото блока «На стройплощадке» | `assets-src/`, `tools/pictures.py` |
 
-**Новый объект** — строка в `objects.json`.
+`show` в `company.json` отключает численность, КПП и ФИО директора. Пока `published: false`,
+на всех страницах `noindex`. PDF презентации в репозиторий не класть: в нём банковские реквизиты.
 
-## Отключаемые блоки (`company.json` → `show`)
-
-`director`, `kpp`, `addresses` — выключены, и самих значений в файлах нет: репозиторий открытый.
-Чтобы показать, впишите значение и поставьте `true`. `medal`, `headcount` — включены.
-
-## Публикация
-
-Пока `published: false`, на всех страницах `noindex`, `robots.txt` закрыт, видны пометки
-«Черновик на проверку». По слову «публикуем» поставить `true`.
-
-PDF презентации в репозиторий не класть: в нём банковские реквизиты.
-
-## Фото
-
-Оформительские снимки лежат в `assets-src/`. Заменить или добавить: положить файл, вписать его
-в `PICS` в `tools/pictures.py`, выполнить `python3 tools/pictures.py`. Куда какой кадр идёт:
-главная — `src/pages/index.astro`, направления — поле `picture` в `services.json`.
+Фото `hero` и `work` — иллюстрации из комплекта макетов, не снимки объектов компании.

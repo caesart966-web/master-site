@@ -1,13 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../lib.js';
+import Cta from '../components/Cta.astro';
 ---
 <Base index={false} title="Страницы нет — ООО «МАСТЕР»" description="Такой страницы на сайте нет.">
-  <div class="wrap hero">
-    <div>
-      <h1>Такой страницы нет</h1>
-      <p class="lead-text">Адрес набран с ошибкой или страницу убрали.</p>
-      <a class="call" href={url()}>На главную</a>
-    </div>
-  </div>
+  <section>
+    <h1 class="page">Такой страницы нет</h1>
+    <p>Адрес набран с ошибкой или страницу убрали.</p>
+    <Cta href="" text="На главную" />
+  </section>
 </Base>

@@ -1,0 +1,5 @@
+---
+import { url } from '../lib.js';
+const { href = 'kontakty/', text = 'Обсудить проект' } = Astro.props;
+---
+<a class="cta" href={url(href)}>{text} <i aria-hidden="true">↗</i></a>

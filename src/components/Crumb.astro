@@ -1,0 +1,5 @@
+---
+import { url } from '../lib.js';
+const { items } = Astro.props; // [[текст, путь?], ...]
+---
+<div class="crumb"><a href={url()}>Главная</a>{items.map(([t, h]) => <Fragment> / {h ? <a href={url(h)}>{t}</a> : t}</Fragment>)}</div>

@@ -1,0 +1,16 @@
+---
+// Четыре направления плитками с фото.
+import services from '../data/services.json';
+import { url, pad2 } from '../lib.js';
+const { heading = 'h3' } = Astro.props;
+const H = heading;
+---
+<div class="grid">
+  {services.map((s, i) => (
+    <a href={url(`uslugi/${s.slug}/`)} class="tile">
+      <div class="photo" style={`--pos:${s.photo}`} role="img" aria-label={s.photoAlt}></div>
+      <small>{pad2(i + 1)} &nbsp; / &nbsp; Подробнее ↗</small>
+      <H>{s.title}</H>
+    </a>
+  ))}
+</div>

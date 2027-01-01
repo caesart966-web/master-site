@@ -1,27 +1,38 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Register from '../../components/Register.astro';
+import Crumb from '../../components/Crumb.astro';
+import Cta from '../../components/Cta.astro';
 import objects from '../../data/objects.json';
-const types = [...new Set(objects.map((o) => o.type))];
-const count = (t) => objects.filter((o) => o.type === t).length;
-// фильтр без скриптов: на каждый тип своё правило :has()
-const css = types.map((t, i) => `.register:has(#type-${i}:checked) tbody tr:not([data-type="${t}"]){display:none}`).join('');
+import pages from '../../data/pages.json';
+import { pad2 } from '../../lib.js';
+const groups = Object.entries(pages.objectGroups).filter(([g]) => objects.some((o) => o.group === g));
 const years = objects.map((o) => o.year);
 ---
-<Base section="obekty" crumbs={[['Объекты']]} title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
-  <div class="wrap hero">
-    <div>
-      <h1>Объекты</h1>
-      <p class="lead-text num">{Math.min(...years)}–{Math.max(...years)}. Строк в реестре: {objects.length}.</p>
+<Base section="obekty" title="Объекты — ООО «МАСТЕР»" description={`Реестр объектов ООО «МАСТЕР», ${Math.min(...years)}–${Math.max(...years)}: вуз, школа, детский сад, жилые дома.`}>
+  <section id="projects">
+    <Crumb items={[['Объекты']]} />
+    <h1 class="page">Наши объекты <sup class="count" id="count" aria-label={`всего ${objects.length}`}>{pad2(objects.length)}</sup></h1>
+    <div class="tabs" id="filters" role="group" aria-label="Тип объекта">
+      <button type="button" aria-pressed="true" data-group="">Все</button>
+      {groups.map(([g, t]) => <button type="button" aria-pressed="false" data-group={g}>{t}</button>)}
     </div>
-  </div>
-  <div class="wrap register">
-    <style set:html={css}></style>
-    <fieldset class="filter">
-      <legend>Тип объекта</legend>
-      <label><input type="radio" name="type" checked /><span>Все, {objects.length}</span></label>
-      {types.map((t, i) => <label><input type="radio" name="type" id={`type-${i}`} /><span>{t}, {count(t)}</span></label>)}
-    </fieldset>
-    <div class="card"><Register items={objects} /></div>
-  </div>
+    <div id="list">
+      {objects.map((o) => (
+        <div class="entry" data-group={o.group}><small>{pad2(o.n)}</small><strong>{o.name}</strong><span>{o.city}</span><b>{o.year}</b></div>
+      ))}
+    </div>
+    <Cta />
+  </section>
+  <script>
+    const buttons = [...document.querySelectorAll('#filters button')];
+    const rows = [...document.querySelectorAll('#list .entry')];
+    const count = document.getElementById('count');
+    for (const b of buttons) b.addEventListener('click', () => {
+      for (const t of buttons) t.setAttribute('aria-pressed', String(t === b));
+      let n = 0;
+      for (const r of rows) { r.hidden = !!b.dataset.group && r.dataset.group !== b.dataset.group; if (!r.hidden) n++; }
+      count.textContent = String(n).padStart(2, '0');
+      count.setAttribute('aria-label', `показано ${n}`);
+    });
+  </script>
 </Base>

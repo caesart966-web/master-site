@@ -1,91 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
+import Catalog from '../components/Catalog.astro';
 import Pic from '../components/Pic.astro';
-import DirIcon from '../components/DirIcon.astro';
-import Register from '../components/Register.astro';
-import Workers from '../components/Workers.astro';
-import Machines from '../components/Machines.astro';
 import company from '../data/company.json';
-import services from '../data/services.json';
-import objects from '../data/objects.json';
-import res from '../data/resources.json';
-import { url, phone, workersTotal } from '../lib.js';
-const lifts = res.machines.find(([t]) => t === 'Подъёмники')[2];
-const figures = [
-  [company.founded, 'год основания'],
-  company.show.headcount && [workersTotal, `рабочих, данные ${company.headcountYear} года`],
-  [lifts, 'подъёмников в собственности'],
-  [objects.length, 'объектов в реестре'],
-].filter(Boolean);
-const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вида работ' : 'видов работ');
+import pages from '../data/pages.json';
+import { url, mockup } from '../lib.js';
+const h = pages.home;
+const links = [['obekty/', 'Объекты'], ['o-kompanii/', 'О компании'], ['resursy/', 'Люди и техника'], ['kontakty/', 'Обсудить проект']];
 ---
-<Base title="ООО «МАСТЕР»: строительная компания, Ростов-на-Дону" description="Строительно-монтажные и отделочные работы, противопожарные системы, инженерные сети. Объекты, люди, техника и телефон ООО «МАСТЕР».">
-  <div class="home-hero">
-    <Pic name="kran" sizes="100vw" eager decor pos="50% 40%" />
-    <div class="wrap">
-      <p class="eyebrow">Строительная компания</p>
-      <h1>Строим и реконструируем здания</h1>
-      <p class="lead">Жилые, коммерческие, культурные и оздоровительные объекты по всей России.</p>
-      <div class="actions">
-        <a class="call num" href={`tel:${phone.tel}`}>{phone.display}</a>
-        <a class="ghost" href={url('obekty/')}>Объекты</a>
-      </div>
+<Base home title="ООО «МАСТЕР»: строительство и реконструкция зданий, Ростов-на-Дону" description="Строительно-монтажные и отделочные работы, противопожарные системы, инженерные сети. Объекты, люди, техника и телефон ООО «МАСТЕР».">
+  <Fragment slot="cover">
+    <div class="intro">
+      <div class="label">{h.label}</div>
+      <h1>{h.h1.map((line, i) => <Fragment>{i > 0 && <br />}{line}</Fragment>)}</h1>
+      <p>{h.lead}</p>
+      <a class="cta" href={url('kontakty/')}>Обсудить проект <i aria-hidden="true">↗</i></a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="about-card">
-      <p>{company.name} работает с {company.founded} года, офис в Ростове-на-Дону. Компания состоит в {company.sro.short}. Техника собственная.</p>
-      <a class="ghost" href={url('o-kompanii/')}>О компании</a>
+    <div class="bottom row">
+      <a href={url('obekty/')}><span aria-hidden="true">↓</span> Наши объекты</a>
+      <div>{company.city} &nbsp; / &nbsp; с {company.founded} года</div>
     </div>
-  </div>
-
-  <section class="wrap sec">
+  </Fragment>
+  <section>
+    <div class="label">Услуги</div>
     <h2>Направления работ</h2>
-    <ul class="dirs">
-      {services.map((s) => (
-        <li>
-          <DirIcon name={s.icon} />
-          <h3><a href={url(`uslugi/${s.slug}/`)}>{s.title}</a></h3>
-          <p class="num">{s.works.length} {plural(s.works.length)}</p>
-          <span class="go" aria-hidden="true">Подробнее</span>
-        </li>
-      ))}
-    </ul>
+    <Catalog />
   </section>
-
-  <div class="soft">
-    <section class="wrap sec">
-      <h2>Что делаем</h2>
-      <ul class="tiles">
-        {services.flatMap((s) => s.works.map((w) => <li><a href={url(`uslugi/${s.slug}/`)}>{w}</a></li>))}
-      </ul>
-    </section>
-  </div>
-
-  <div class="dark">
-    <section class="wrap sec">
-      <h2>Компания в цифрах</h2>
-      <ul class="figures num">{figures.map(([n, t]) => <li><b>{n}</b>{t}</li>)}</ul>
-    </section>
-  </div>
-
-  <section class="wrap sec">
-    <div class="panel">
-      <div class="head-row">
-        <h2>Объекты</h2>
-        <a class="btn" href={url('obekty/')}>Реестр с фильтром</a>
-      </div>
-      <div class="card"><Register items={objects} /></div>
-    </div>
-  </section>
-
-  <div class="soft">
-    <section class="wrap sec">
-      <h2>Люди и техника</h2>
-      <div class="two">
-        {company.show.headcount && <div class="card"><Workers /></div>}
-        <div class="card"><Machines /></div>
+  {h.extraPhotos && !mockup && (
+    <section class="shots" aria-label={h.extraLabel}>
+      <div class="label">{h.extraLabel}</div>
+      <div class="shots-grid">
+        <div><Pic name="kran" sizes="(min-width:761px) 42vw, 88vw" pos="50% 35%" /></div>
+        <div><Pic name="armatura" sizes="(min-width:761px) 24vw, 44vw" pos="45% 60%" /></div>
+        <div><Pic name="alpinist" sizes="(min-width:761px) 24vw, 44vw" pos="52% 60%" /></div>
       </div>
     </section>
-  </div>
+  )}
+  <section class="links">
+    {links.map(([hr, t]) => <a href={url(hr)}>{t}<i aria-hidden="true">↗</i></a>)}
+  </section>
 </Base>

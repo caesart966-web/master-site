@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node tools/check.mjs"
+    "check": "node tools/check.mjs",
+    "qa": "node tools/qa.mjs"
   },
   "dependencies": {
     "astro": "^6.0.0"
