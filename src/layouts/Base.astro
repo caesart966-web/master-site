@@ -29,6 +29,7 @@ const hidden = !company.published || !index;
   <link rel="apple-touch-icon" href={url('img/icon-180.png')} />
   <link rel="preload" href={url('fonts/play-400-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={url('fonts/play-700-cyrillic.woff2')} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={url('fonts/unbounded-brand.woff2')} as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href={url('fonts/fonts.css')} />
 </head>
 <body>
@@ -57,28 +58,37 @@ const hidden = !company.published || !index;
     )}
     <slot />
   </main>
-  <aside class="ask" aria-label="Связаться" style={`--ask-photo:url(${url('img/pic-kovsh-1034.webp')})`}>
+  <aside class="ask" aria-label="Связаться">
     <div class="wrap ask-in">
-      <h2>Позвоните или напишите</h2>
-      <div>
-        {company.phones.map((p) => <a class="ask-phone num" href={`tel:${p.tel}`}>{p.display}</a>)}
+      <p class="ask-title">Позвоните или напишите</p>
+      <div class="ask-links">
+        {company.phones.map((p) => <a class="num" href={`tel:${p.tel}`}>{p.display}</a>)}
         <a class="ask-mail" href={`mailto:${company.email}`}>{company.email}</a>
       </div>
     </div>
   </aside>
   <footer class="foot">
     <div class="wrap foot-in">
-      <a class="brand" href={url()}>
-        <img src={url('img/mark.webp')} alt="" width="160" height="117" loading="lazy" />
-        <span><b>МАСТЕР</b><small>строительная компания</small></span>
-      </a>
-      <nav aria-label="Разделы в подвале"><ul class="foot-nav"><li><a href={url()}>Главная</a></li>{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul></nav>
-      <div class="foot-contacts">
-        {company.phones.map((p) => <a class="num" href={`tel:${p.tel}`}>{p.display}</a>)}
-        <a href={`mailto:${company.email}`}>{company.email}</a>
-        <p>{company.address}</p>
+      <div class="foot-brand">
+        <a class="brand" href={url()}>
+          <img src={url('img/mark.webp')} alt="" width="160" height="117" loading="lazy" />
+          <span><b>МАСТЕР</b><small>строительная компания</small></span>
+        </a>
+        <p>Строительство и реконструкция зданий. Работаем с {company.founded} года.</p>
       </div>
-      <p class="legal num">{company.name} · ИНН {company.inn} · ОГРН {company.ogrn}</p>
+      <nav aria-label="Разделы в подвале">
+        <p class="foot-h">Разделы</p>
+        <ul class="foot-nav"><li><a href={url()}>Главная</a></li>{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul>
+      </nav>
+      <div>
+        <p class="foot-h">Реквизиты</p>
+        <dl class="foot-req num">
+          <div><dt>Организация</dt><dd>{company.name}</dd></div>
+          <div><dt>ИНН</dt><dd>{company.inn}</dd></div>
+          <div><dt>ОГРН</dt><dd>{company.ogrn}</dd></div>
+          <div><dt>Адрес</dt><dd>{company.address}</dd></div>
+        </dl>
+      </div>
     </div>
   </footer>
   <aside class="dock" aria-label="Меню и звонок">

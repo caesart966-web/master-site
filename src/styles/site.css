@@ -298,3 +298,66 @@ a,.call,.btn,.ghost,.filter span,.dirs>li,.tiles a{transition:color .2s,backgrou
 .draft{color:var(--accent-dark);border-color:var(--accent-dark)}
 .home-hero{grid-template-columns:1fr}
 .dirs.wide .list li{padding:4px 0}
+
+/* ── Цвет (01.01.2027, вечер): тёмно-синий графит, тёплый песок, золото знака; название — широким шрифтом ── */
+:root{--navy:#1b232d;--navy-2:#27323f;--gold:#d1a951;--sand:#f3ece1;--page:#fbf8f3;--muted:#5a5f67;--line:#e4dccf;
+  --soft:var(--sand);--grey:var(--navy);--grey-dark:var(--navy)}
+body{background:var(--page)}
+.top{border-top:4px solid var(--accent);box-shadow:0 1px 0 var(--line)}
+.brand{gap:12px}
+.brand b{font:600 19px/1 Brand,Play,sans-serif;letter-spacing:.06em;margin-bottom:6px}
+.brand small{font-size:11.5px;letter-spacing:.02em}
+.brand img{width:54px;height:40px}
+
+/* верх внутренних страниц — тёмный */
+.hero,.crumbs{background:var(--navy);box-shadow:0 0 0 100vmax var(--navy);color:#e6e9ed}
+.crumbs{color:#b9c0c9}
+.crumbs a:hover,.hero a:not(.call):hover{color:var(--gold)}
+.hero h1{color:#fff}
+.hero h1::before{background:var(--gold)}
+.hero .lead-text{color:#e6e9ed}
+.hero .big-contact{color:#fff}
+.hero .draft{color:var(--gold);border-color:var(--gold)}
+.hero :focus-visible,.crumbs :focus-visible{outline-color:#fff}
+.hero .passport{color:var(--text)}
+.passport caption{background:var(--accent)}
+.hero+.soft{background:var(--page)}
+
+/* тёмные блоки */
+.dark{background:var(--navy) var(--hatch-light)}
+.dark h2::before,.panel h2::before{background:var(--gold)!important}
+.dark .figures li{background:var(--navy-2);box-shadow:none;color:#dfe3e8;border:1px solid rgb(255 255 255/.08)}
+.dark .figures b,.dark .figures li:first-child b{color:var(--gold)}
+.panel{background:var(--navy) var(--hatch-light)}
+.filter input:checked+span{background:var(--navy);border-color:var(--navy)}
+.tiles a:hover{box-shadow:var(--shadow)}
+.dirs>li{border-top:3px solid var(--accent)}
+.about-card{border-left:4px solid var(--gold)}
+
+/* полоса связи и подвал: каждое сказано один раз */
+.ask{background:var(--accent);padding:0;margin-top:clamp(48px,7vw,88px)}
+.ask-in{display:grid;gap:14px;padding-block:28px;align-items:center}
+.ask-title{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:#fff}
+.ask-links{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+.ask-links a{color:#fff;text-decoration:none;font-weight:700;font-size:clamp(19px,2.2vw,24px);padding:6px 0;white-space:nowrap}
+.ask-links .ask-mail{font-weight:400;font-size:17px;text-decoration:underline}
+.ask a:hover{color:#fff;text-decoration:underline}
+.foot{background:var(--navy);padding:48px 0 44px;font-size:15px;color:#d5dae0}
+.foot-in{display:grid;gap:36px}
+.foot-brand p{margin-top:16px;max-width:22em}
+.foot-h{color:#fff;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.06em;margin-bottom:12px}
+.foot-h::before{content:"";display:block;width:32px;height:2px;background:var(--gold);margin-bottom:12px}
+.foot-nav{gap:0}
+.foot-nav a{padding:7px 0}
+.foot-req{margin:0;display:grid;gap:8px}
+.foot-req div{display:grid;grid-template-columns:7.5em 1fr;gap:12px}
+.foot-req dt{color:#aab2bc}
+.foot a:hover{color:var(--gold)}
+main:has(>.dark:last-child)+.ask,main:has(>.soft:last-child)+.ask{margin-top:0;border:0}
+@media (min-width:700px){
+  .ask-in{grid-template-columns:auto 1fr;gap:40px}
+  .ask-links{justify-content:flex-end}
+  .foot-in{grid-template-columns:1.2fr .8fr 1.6fr;gap:56px}
+}
+@media (max-width:899px){.foot{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.brand b{font-size:17px}.brand img{width:48px;height:35px}}
+.crumbs{padding-bottom:1px;margin-bottom:-1px;position:relative}

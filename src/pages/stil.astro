@@ -7,9 +7,10 @@ import Machines from '../components/Machines.astro';
 import objects from '../data/objects.json';
 import { phone } from '../lib.js';
 const colors = [
-  ['--ink', '#111111', 'заголовки, плашка знака'], ['--text', '#2b2f36', 'текст'], ['--muted', '#5f646c', 'второй текст'],
-  ['--grey', '#5b6068', 'плитки, тёмные разделы'], ['--grey-dark', '#474b52', 'полоса связи'], ['--accent', '#c9480f', 'кнопки, черты, значки'],
-  ['--soft', '#f6f6f6', 'светлая подложка'], ['--line', '#e2e2e2', 'разделители'],
+  ['--navy', '#1b232d', 'тёмные блоки, подвал, верх страниц'], ['--navy-2', '#27323f', 'карточки на тёмном'],
+  ['--accent', '#c9480f', 'кнопки, черты, полоса связи'], ['--gold', '#d1a951', 'цифры и черты на тёмном'],
+  ['--sand', '#f3ece1', 'тёплая подложка разделов'], ['--page', '#fbf8f3', 'фон страницы'],
+  ['--ink', '#111111', 'заголовки'], ['--muted', '#5a5f67', 'второй текст'], ['--line', '#e4dccf', 'разделители'],
 ];
 ---
 <Base index={false} crumbs={[['Оформление']]} title="Оформление сайта — ООО «МАСТЕР»" description="Цвета, шрифт и компоненты сайта ООО «МАСТЕР» на одной странице.">
@@ -53,7 +54,7 @@ const colors = [
   </section>
   <div class="dark">
     <section class="wrap sec">
-      <h2>На сером</h2>
+      <h2>На тёмном</h2>
       <div class="actions"><a class="call" href="#main">Основная</a><a class="btn" href="#main">Вторая</a></div>
       <ul class="tiles"><li><a href="#main">Плитка вида работ</a></li></ul>
     </section>
