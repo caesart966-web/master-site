@@ -24,17 +24,17 @@ const m = company.medal;
   {company.show.headcount && (
     <section class="wrap sec">
       <h2>Люди</h2>
-      <div><Workers /><p class="note">Численность по данным {company.headcountYear} года.</p></div>
+      <div class="card"><Workers /><p class="note">Численность по данным {company.headcountYear} года.</p></div>
     </section>
   )}
   <section class="wrap sec">
     <h2>Техника</h2>
-    <div><Machines /></div>
+    <div class="card"><Machines /></div>
   </section>
   {company.show.medal && (
     <section class="wrap sec">
       <h2>Награда</h2>
-      <div>
+      <div class="card pad">
         <h3>{m.title}</h3>
         <p class="num">Удостоверение № {m.number}, {m.decision}.</p>
         <p>{m.note}{company.show.director && company.director && ` Генеральный директор: ${company.director}.`}</p>

@@ -36,7 +36,7 @@ const hidden = !company.published || !index;
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href={url()}>
-        <span class="tile"><img src={url('img/mark.webp')} alt="" width="160" height="117" /></span>
+        <img src={url('img/mark.webp')} alt="" width="160" height="117" />
         <span><b>МАСТЕР</b><small>строительная компания</small></span>
       </a>
       <nav class="nav" aria-label="Основное меню">{nav.map(([k, t]) => <a href={url(`${k}/`)} aria-current={here(k)}>{t}</a>)}</nav>
@@ -69,7 +69,7 @@ const hidden = !company.published || !index;
   <footer class="foot">
     <div class="wrap foot-in">
       <a class="brand" href={url()}>
-        <span class="tile"><img src={url('img/mark.webp')} alt="" width="160" height="117" loading="lazy" /></span>
+        <img src={url('img/mark.webp')} alt="" width="160" height="117" loading="lazy" />
         <span><b>МАСТЕР</b><small>строительная компания</small></span>
       </a>
       <nav aria-label="Разделы в подвале"><ul class="foot-nav"><li><a href={url()}>Главная</a></li>{nav.map(([k, t]) => <li><a href={url(`${k}/`)}>{t}</a></li>)}</ul></nav>

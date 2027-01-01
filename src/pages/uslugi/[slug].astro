@@ -23,13 +23,15 @@ const { s } = Astro.props;
   </div>
   <section class="wrap sec">
     <h2>Что входит</h2>
-    <ul class="works">{s.works.map((w) => <li>{w}</li>)}</ul>
+    <div class="card"><ul class="works">{s.works.map((w) => <li>{w}</li>)}</ul></div>
   </section>
+  <div class="soft">
   <section class="wrap sec">
     <div class="side"><h2>Люди и техника</h2><Draft /></div>
     <div class="two">
-      {company.show.headcount && <div><Workers only={s.workers} /><p class="note">Численность по данным {company.headcountYear} года. Одни и те же люди и техника работают на разных направлениях.</p></div>}
-      <Machines only={s.machines} />
+      {company.show.headcount && <div class="card"><Workers only={s.workers} /><p class="note">Численность по данным {company.headcountYear} года. Одни и те же люди и техника работают на разных направлениях.</p></div>}
+      <div class="card"><Machines only={s.machines} /></div>
     </div>
   </section>
+  </div>
 </Base>

@@ -20,8 +20,9 @@ const figures = [
 const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вида работ' : 'видов работ');
 ---
 <Base title="ООО «МАСТЕР»: строительная компания, Ростов-на-Дону" description="Строительно-монтажные и отделочные работы, противопожарные системы, инженерные сети. Объекты, люди, техника и телефон ООО «МАСТЕР».">
-  <div class="wrap home-hero">
-    <div>
+  <div class="home-hero">
+    <Pic name="kran" sizes="100vw" eager decor pos="50% 40%" />
+    <div class="wrap">
       <p class="eyebrow">Строительная компания</p>
       <h1>Строим и реконструируем здания</h1>
       <p class="lead">Жилые, коммерческие, культурные и оздоровительные объекты по всей России.</p>
@@ -30,17 +31,11 @@ const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n 
         <a class="ghost" href={url('obekty/')}>Объекты</a>
       </div>
     </div>
-    <div class="collage">
-      <Pic name="kran" sizes="(min-width:900px) 420px, 66vw" eager pos="50% 35%" />
-      <Pic name="armatura" sizes="(min-width:900px) 320px, 50vw" eager pos="45% 60%" />
-      <Pic name="alpinist" sizes="(min-width:900px) 210px, 33vw" eager pos="52% 60%" />
-      <Pic name="fasad" sizes="(min-width:900px) 110px, 17vw" eager pos="48% 40%" />
-    </div>
   </div>
-  <div class="band">
-    <div class="wrap band-in">
+  <div class="wrap">
+    <div class="about-card">
       <p>{company.name} работает с {company.founded} года, офис в Ростове-на-Дону. Компания состоит в {company.sro.short}. Техника собственная.</p>
-      <a class="btn" href={url('o-kompanii/')}>О компании</a>
+      <a class="ghost" href={url('o-kompanii/')}>О компании</a>
     </div>
   </div>
 
@@ -72,21 +67,23 @@ const plural = (n) => (n % 10 === 1 && n % 100 !== 11 ? 'вид работ' : n 
     <ul class="figures num">{figures.map(([n, t]) => <li><b>{n}</b>{t}</li>)}</ul>
   </section>
 
-  <div class="dark">
-    <section class="wrap sec">
-      <div class="head-row side">
+  <section class="wrap sec">
+    <div class="panel">
+      <div class="head-row">
         <h2>Объекты</h2>
         <a class="btn" href={url('obekty/')}>Реестр с фильтром</a>
       </div>
       <div class="card"><Register items={objects} /></div>
-    </section>
-  </div>
-
-  <section class="wrap sec">
-    <h2>Люди и техника</h2>
-    <div class="two">
-      {company.show.headcount && <Workers />}
-      <Machines />
     </div>
   </section>
+
+  <div class="soft">
+    <section class="wrap sec">
+      <h2>Люди и техника</h2>
+      <div class="two">
+        {company.show.headcount && <div class="card"><Workers /></div>}
+        <div class="card"><Machines /></div>
+      </div>
+    </section>
+  </div>
 </Base>
