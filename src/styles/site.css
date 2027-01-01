@@ -285,3 +285,10 @@ h2{font-size:clamp(32px,3.5vw,64px);line-height:1.18}
 }
 /* фото наград на средних ширинах: под текстом, в ширину карточки */
 @media(min-width:761px) and (max-width:1099px){.card.wide{flex-wrap:wrap}.awards{margin-left:58px;width:calc(100% - 58px);height:auto}.awards img{flex:1 1 0;min-width:0;width:50%;height:auto}}
+@media(max-width:760px){.way .num{font-size:min(24px,5.5vw);overflow-wrap:normal;white-space:nowrap}}
+/* логотип плашкой на фото «Контактов» */
+.contact-photo{position:relative}
+.badge{position:absolute;left:18px;bottom:18px;background:#11262de6;color:#fff;padding:14px 20px 14px 16px;border-radius:12px}
+@media(max-width:760px){.badge{left:12px;bottom:12px;padding:10px 14px 10px 12px}.badge img{width:40px}.badge b{font-size:15px}.badge small{font-size:10px}}
+.contact-photo .badge img{width:54px;height:auto}
+@media(max-width:760px){.contact-photo .badge img{width:40px}}

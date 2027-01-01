@@ -5,6 +5,7 @@ import Ico from '../components/Ico.astro';
 import Pic from '../components/Pic.astro';
 import company from '../data/company.json';
 import pages from '../data/pages.json';
+import { url } from '../lib.js';
 const c = pages.contacts;
 const map = `https://yandex.ru/maps/?text=${encodeURIComponent(company.addressLines.join(' '))}`;
 const req = [company.name, `ИНН ${company.inn}`, company.show.kpp && company.kpp && `КПП ${company.kpp}`, `ОГРН ${company.ogrn}`].filter(Boolean);
@@ -26,7 +27,10 @@ const req = [company.name, `ИНН ${company.inn}`, company.show.kpp && company.
       </div>
       <a class="cta" href={`mailto:${company.email}`}>Написать нам <i aria-hidden="true">↗</i></a>
     </div>
-    <div class="contact-photo"><Pic name="kaska" sizes="(min-width:761px) 42vw, 88vw" eager /></div>
+    <div class="contact-photo">
+      <Pic name="kontakty" sizes="(min-width:761px) 42vw, 88vw" eager pos="58% 50%" />
+      <div class="logo badge" aria-hidden="true"><img src={url('img/mark.webp')} alt="" width="160" height="117" /><span><b>МАСТЕР</b><small>строительная компания</small></span></div>
+    </div>
   </section>
   <section class="legal">
     <div>
